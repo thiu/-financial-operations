@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            WorkScheduleSeeder::class,
             FirstUserSeeder::class,
             UserSeeder::class,
             CountryTableSeeder::class,
@@ -22,10 +21,6 @@ class DatabaseSeeder extends Seeder
             CitiesTableSeeder::class,
             ClientSeeder::class,
             RolesAndPermissionsSeeder::class,
-            CompanySeeder::class,
-            DepartmentTableSeeder::class,
-            BankSeeder::class,
-            BankAccountSeeder::class,
             ClientContractSeeder::class
         ]);
     }

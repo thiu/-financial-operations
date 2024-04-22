@@ -51,28 +51,6 @@ Route::middleware('auth', 'permission:system access')->group(function () {
         });
     });
 
-    Route::prefix('companies')->name('companies.')->group(function () {
-        Route::controller(CompaniesController::class)->group(function() {
-            Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show company');
-            Route::middleware('permission:write company')->group(function () {
-                Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
-                Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
-                Route::delete('{id}', 'destroy')->name('destroy');
-            });
-        });
-    });
-
-    Route::prefix('departments')->name('departments.')->group(function () {
-        Route::controller(DepartmentsController::class)->group(function() {
-            Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show department');
-            Route::middleware('permission:write department')->group(function () {
-                Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
-                Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
-                Route::delete('{id}', 'destroy')->name('destroy');
-            });
-        });
-    });
-
     Route::prefix('users')->name('users.')->group(function () {
         Route::controller(UsersController::class)->group(function() {
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show user');
@@ -83,18 +61,6 @@ Route::middleware('auth', 'permission:system access')->group(function () {
             });
             Route::middleware('permission:manage user')->group(function () {
                 Route::put('password/{id}', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
-            });
-        });
-    });
-    
-    Route::prefix('employees')->name('employees.')->group(function () {
-        Route::controller(EmployeesController::class)->group(function() {
-            Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show employee');
-            Route::middleware('permission:write client')->group(function () {
-                Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
-                Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
-                Route::delete('{id}', 'destroy')->name('destroy');
-                Route::put('banks/{id}', 'banks')->name('banks')->middleware(HandlePrecognitiveRequests::class);
             });
         });
     });

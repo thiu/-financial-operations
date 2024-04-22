@@ -17,8 +17,6 @@ class Contract extends Model
     protected $fillable = [
         'user_id',
         'client_id',
-        'company_id',
-        'department_id',
         'number',
         'scope',  
         'start_at',
@@ -72,28 +70,12 @@ class Contract extends Model
         return $this->belongsTo(Client::class)->withTrashed();
     }
 
-    /**
-     * Get the company associated with the contract.
-     */
-    public function company(): BelongsTo
-    {
-        return $this->belongsTo(Company::class)->withTrashed();
-    }
-
-    /**
-     * Get the department associated with the contract.
-     */
-    public function department(): BelongsTo
-    {
-        return $this->belongsTo(Department::class)->withTrashed();
-    }
-
      /**
      * Get the files associated with the contract.
      */
     public function files(): HasMany
     {
-        return $this->belongsTo(ContractFile::class);
+        return $this->hasManby(ContractFile::class);
     }
 }
 

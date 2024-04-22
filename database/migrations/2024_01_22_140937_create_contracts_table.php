@@ -15,8 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id');
             $table->foreignId('client_id');
-            $table->foreignId('company_id');
-            $table->foreignId('department_id');
             $table->string('number')->nullable();
             $table->text('scope')->nullable();
             $table->date('start_at')->nullable();

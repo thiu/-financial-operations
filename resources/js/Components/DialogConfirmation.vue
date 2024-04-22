@@ -12,7 +12,7 @@ const props = defineProps({
     },
     color: {
         type: String,
-        default: 'primary'
+        default: 'negative'
     },
     tooltip: {
         type: String
@@ -48,7 +48,7 @@ const confirm = () => {
 
 <template>
       <q-btn :label="label" :color="color" @click="confirm" >
-        <q-tooltip class="bg-primary text-body2" v-if="tooltip">
+        <q-tooltip :class="`bg-${color} text-body2`" v-if="tooltip">
             {{ tooltip }}
         </q-tooltip>
     </q-btn>

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('contract_id')->constrained();
             $table->string('file');
+            $table->string('description');
             $table->timestamps();
             $table->softDeletes();
         });

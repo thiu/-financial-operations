@@ -13,6 +13,7 @@ class ContractFile extends Model
 
     protected $fillable = [
         'contract_id',    
+        'description',
         'file'
     ];
 

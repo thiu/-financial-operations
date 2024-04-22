@@ -58,12 +58,12 @@ export default [
             //     name: 'Empresas',
             //     route: 'companies.index'
             // },
-            // {
-            //     roles: ['show-users', 'manage-users'],
-            //     icon: 'manage_accounts',
-            //     name: 'Usuários',
-            //     route: 'users.index'
-            // }
+            {
+                roles: ['show-users', 'manage-users'],
+                icon: 'manage_accounts',
+                name: 'Usuários',
+                route: 'users.index'
+            }
         ],
     },
 ]

@@ -22,8 +22,6 @@ class ContractFactory extends Factory
         return [
             'user_id' => 1,
             'client_id' => Client::orderByRaw('RAND()')->first(),
-            'company_id' => Company::orderByRaw('RAND()')->first(),
-            'department_id' => Department::orderByRaw('RAND()')->first(),
             'number' => fake()->randomNumber,
             'scope' => fake()->sentence,
             'start_at' => fake()->date('d/m/Y', '2000-01-01'),

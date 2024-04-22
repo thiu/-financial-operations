@@ -148,14 +148,14 @@ const destroy = (props) => store.delete(props);
                         <q-btn 
                             v-if="$page.props.auth.user.roles.some(v => v.name == 'super-admin')"
                             square
-                            color="secondary"
+                            color="primary"
                             outline
                             dense
                             icon="edit"
                             class="q-mr-sm"
                             @click="store.updateForm(props.row)"
                         >
-                            <q-tooltip class="bg-secondary text-body2">
+                            <q-tooltip class="bg-primary text-body2">
                                 Editar
                             </q-tooltip>
                         </q-btn>
@@ -181,7 +181,7 @@ const destroy = (props) => store.delete(props);
                             icon="delete"
                             title="Excluir Cliente?"
                             @confirmCallBack="destroy(props.row)"
-                            color="primary"
+                            color="negative"
                             tooltip="Excluir"
                         />
 
