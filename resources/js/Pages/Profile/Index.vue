@@ -13,6 +13,8 @@ const splitterModel = ref(20);
 
 <template>
     <div>
+
+        
         <Head title="Perfil"></Head>
 
         <ApplicationTitle

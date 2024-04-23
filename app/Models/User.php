@@ -66,7 +66,7 @@ class User extends Authenticatable
     protected $appends = [
         'first_name',
         'last_name',
-        's3_signed_photo'
+        'avatar'
     ];
 
     /**
@@ -90,7 +90,7 @@ class User extends Authenticatable
     /**
      * Signed Photo on AWS S3. 
      */
-    public function getS3SignedPhotoAttribute(): String
+    public function getAvatarAttribute(): String
     {
         return $this->photo
             ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1))

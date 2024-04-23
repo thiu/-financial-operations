@@ -47,7 +47,7 @@ const toggleDarkMode = configStore.toggleDarkMode;
 
                         <div class="column items-center q-px-sm">
                             <q-avatar size="72px">
-                                <img :src="$page.props.auth.user.s3_signed_photo">
+                                <img :src="$page.props.auth.user.avatar">
                             </q-avatar>
 
                             <Link

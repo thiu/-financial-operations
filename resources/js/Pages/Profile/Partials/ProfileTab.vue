@@ -62,7 +62,7 @@ const rejected = (event) => {
             <div class="col-xs-12 col-sm-3 flex justify-center q-mb-sm">
                 <q-avatar rounded size="85px" >
                     <q-img
-                        :src="$page.props.auth.user.s3_signed_photo"
+                        :src="$page.props.auth.user.avatar"
                         spinner-color="white"
                     >
                         <template v-slot:loading>

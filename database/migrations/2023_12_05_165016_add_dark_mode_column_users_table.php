@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('dark_mode')->default(0)->after('remember_token');
-            $table->string('photo')->nullable();
+            $table->string('photo')->after('dark_mode')->nullable();
         });
     }
 

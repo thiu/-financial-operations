@@ -52,7 +52,7 @@ const toggleLeftDrawer = configStore.toggleLeftDrawer;
                     <Link :href="route('profile.index')" as="button">
                         <q-item-section avatar>
                             <q-avatar @click="$q.screen.width < 1009 ? toggleLeftDrawer() : null">
-                                <q-img :src="$page.props.auth.user.s3_signed_photo"/>
+                                <q-img :src="$page.props.auth.user.avatar"/>
                             </q-avatar>
                         </q-item-section>
                     </Link>
