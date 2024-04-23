@@ -17,7 +17,7 @@ class FirstUserSeeder extends Seeder
         User::updateOrCreate(
             ['id'=>1],
             ['id'=>1,
-            'name' => 'Thiago Soares',
+            'name' => 'Thiago Rocha Soares',
             'email'=> 'thiago.soares@coyder.com.br',
             'password'=> 123456
         ]);

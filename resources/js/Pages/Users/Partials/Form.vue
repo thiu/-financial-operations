@@ -99,7 +99,7 @@ const isPwd = ref(true);
                     </div>
                 </q-card-section>
                 
-                <q-card-actions align="between" class="q-pt-none q-px-md q-pb-md" >
+                <q-card-actions align="between" class="q-pt-none q-px-md q-pb-md">
 
                     <q-btn
                         v-if="!store.form.id"

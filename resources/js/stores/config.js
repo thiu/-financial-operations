@@ -15,7 +15,7 @@ export const useConfigStore = defineStore('config', {
         },
         toggleDarkMode (value) {
             if(this.darkMode != value) {
-                axios.post(route('profile.darkmode'));
+                axios.put(route('profile.darkmode'));
             }
             this.q.dark.toggle();
         },

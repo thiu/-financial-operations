@@ -59,7 +59,8 @@ const toggleLeftDrawer = configStore.toggleLeftDrawer;
                     
                     <q-item-section>
                         <q-item-label>
-                            {{ $page.props.auth.user.name }}
+                            {{ $page.props.auth.user.first_name }} 
+                            {{ $page.props.auth.user.last_name }}
                         </q-item-label>
                     </q-item-section>
 

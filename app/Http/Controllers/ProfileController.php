@@ -53,8 +53,7 @@ class ProfileController extends Controller
                 $constraint->aspectRatio();
             });
 
-            Storage::disk('s3')->put($file_path, $image->stream()->__toString(), 'public');
-
+            $teste = Storage::disk('s3')->put($file_path, $image->stream()->__toString());
             $request->merge(['photo' => $file_name]);
         }
         

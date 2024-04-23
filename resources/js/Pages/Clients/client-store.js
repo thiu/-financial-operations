@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import axios from 'axios';
+
 import { useForm } from 'laravel-precognition-vue-inertia';
+import { copyToClipboard } from 'quasar'
 
 import { useConfigStore } from '@/stores/config';
 
@@ -10,6 +12,7 @@ export const useClientStore = defineStore('clientStore', {
         data: [],
         isFullscreen: false,
         modal: false,
+        userModal: false,
         visibleColumns: ['name', 'cnpj', 'contact', 'email', 'actions'],
         columns: [
             { name: 'actions', label: '', align: 'center' },
@@ -43,12 +46,12 @@ export const useClientStore = defineStore('clientStore', {
                 state_id: null,
                 country_id: null,
                 city_id: null
-            })
-            this.modal = true
+            });
+            this.modal = true;
         },
         updateForm(data) {
-            this.searchStates(data.city.state.country_id)
-            this.searchCities(data.city.state.id)
+            this.searchStates(data.city.state.country_id);
+            this.searchCities(data.city.state.id);
             this.form = useForm('put', route('clients.update', data.id), {
                 id: data.id,
                 name: data.name,
@@ -60,8 +63,17 @@ export const useClientStore = defineStore('clientStore', {
                 country_id: data.city.state.country_id,
                 state_id: data.city.state.id,
                 city_id: data.city_id
-            })
-            this.modal = true
+            });
+            this.modal = true;
+        },
+        userForm(data) {
+            this.form = useForm('post', route('clients.user.store', data.id), {
+                name: null,
+                email: null,
+                password: null
+            });
+
+            this.userModal = true;
         },
         searchStates(id) {
             this.clearStatesCities();
@@ -136,5 +148,26 @@ export const useClientStore = defineStore('clientStore', {
                 }
             })
         },
+        generatePassword() {
+            let password = ''
+            const keys = {
+                string: "abcdefghijklmnopqrstuvwxyz",
+                number: "0123456789",
+                symbol: "!@#$%?"
+            }
+            for (let i = 0; i < 3; i++) {
+                password += keys.string[Math.floor(Math.random() * keys.string.length)].toUpperCase();
+            }
+            password += keys.symbol[Math.floor(Math.random() * keys.symbol.length)];
+            for (let i = 0; i < 4; i++) {
+                password += keys.number[Math.floor(Math.random() * keys.number.length)];
+            }
+            for (let i = 0; i < 3; i++) {
+                password += keys.string[Math.floor(Math.random() * keys.string.length)];
+            }
+            password += keys.symbol[Math.floor(Math.random() * keys.symbol.length)];
+            this.form.password = password
+            copyToClipboard(password).then(() => this.configStore.notify('Senha copiada para área de trasnferência!') )
+        }
     }
 })

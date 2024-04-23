@@ -16,9 +16,7 @@ class PasswordController extends Controller
      */
     public function update(PasswordRequest $request): RedirectResponse
     {
-        $request->user()->update([
-            'password' => Hash::make($request->password),
-        ]);
+        $request->user()->update($request->all());
 
         return redirect()->back()->with([
             'message' => 'Senha atualizada com sucesso.'

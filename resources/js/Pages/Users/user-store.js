@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import axios from 'axios';
-import { useForm } from 'laravel-precognition-vue-inertia';
 
+import { useForm } from 'laravel-precognition-vue-inertia';
 import { copyToClipboard } from 'quasar'
 
 import { useConfigStore } from '@/stores/config';

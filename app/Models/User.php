@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
@@ -54,7 +55,7 @@ class User extends Authenticatable
 
     public function setPasswordAttribute($password)
     {
-        $this->attributes['password'] = bcrypt($password);
+        $this->attributes['password'] = Hash::make($password);
     }
 
     /**
@@ -91,19 +92,8 @@ class User extends Authenticatable
      */
     public function getS3SignedPhotoAttribute(): String
     {
-        if($this->photo) {
-            $s3 = Storage::disk('s3');
-            $client = $s3->getClient();
-            $expiry = "86400 seconds";
-
-            $command = $client->getCommand('GetObject', [
-                'Bucket' => Config::get('app.aws_bucket'),
-                'Key'    => "profile/{$this->id}/{$this->photo}"
-            ]);
-            $request = $client->createPresignedRequest($command, $expiry);
-            return (string) $request->getUri();
-        } else {
-            return '/favicon.png';
-        }
+        return $this->photo
+            ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1))
+            : '/favicon.png';
     }
 }

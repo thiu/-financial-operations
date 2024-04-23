@@ -40,12 +40,12 @@ export default [
         title: 'Cadastros',
         icon: 'category',
         subtitles: [
-            {
-                roles: ['show-clients', 'manage-clients'],
-                icon: 'business',
-                name: 'Clientes',
-                route: 'clients.index'
-            },
+            // {
+            //     roles: ['show-clients', 'manage-clients'],
+            //     icon: 'business',
+            //     name: 'Clientes',
+            //     route: 'clients.index'
+            // },
             // {
             //     roles: ['show-departments', 'manage-departments'],
             //     icon: 'dataset',

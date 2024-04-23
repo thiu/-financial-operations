@@ -10,7 +10,8 @@ const configStore = useConfigStore();
 
 const form = useForm('post', route('profile.update'), {
     name: usePage().props.auth.user.name,
-    file: null
+    file: null,
+    _method: 'put'
 });
 
 const options = [
@@ -18,6 +19,7 @@ const options = [
 ];
 
 const submit = () => {
+console.log(form)
     form.submit({
         preserveScroll: true,
         onError: () => configStore.notify('Campos obrigatórios não preenchidos', 'negative'),
@@ -54,7 +56,7 @@ const rejected = (event) => {
             <div class="text-caption text-grey-8">Informações pessoais</div>
         </div>
     </div>
-
+    
     <form @submit.prevent="submit">
         <div class="row">
             <div class="col-xs-12 col-sm-3 flex justify-center q-mb-sm">

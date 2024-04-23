@@ -4,6 +4,7 @@ import { Head, router } from '@inertiajs/vue3';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
 import Form from '@/Pages/Clients/Partials/Form.vue';
+import FormUser from '@/Pages/Clients/Partials/FormUser.vue';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
 
 import { useClientStore } from '@/Pages/Clients/client-store';
@@ -151,6 +152,20 @@ const destroy = (props) => store.delete(props);
                             </q-tooltip>
                         </q-btn>
 
+                        <q-btn
+                            square
+                            color="info"
+                            outline
+                            dense
+                            icon="person"
+                            class="q-mr-sm"
+                            @click="store.userForm(props.row)"
+                        >
+                            <q-tooltip class="bg-info text-body2">
+                                Acessos
+                            </q-tooltip>
+                        </q-btn>
+
                         <DialogConfirmation
                             dense
                             outline
@@ -168,6 +183,7 @@ const destroy = (props) => store.delete(props);
         </q-card>
 
         <Form :countries="countries" v-if="canWrite"></Form>
+        <FormUser></FormUser>
     </div>
 </template>
 
