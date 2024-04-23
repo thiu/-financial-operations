@@ -44,6 +44,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::delete('{id}', 'destroy')->name('destroy');
+                Route::post('user-store', 'userStore')->name('user.store')->middleware(HandlePrecognitiveRequests::class);
             });
         });
     });

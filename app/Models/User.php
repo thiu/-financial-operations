@@ -3,12 +3,11 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
@@ -29,7 +28,7 @@ class User extends Authenticatable
         'password',
         'dark_mode',
         'photo',
-        'avatar'
+        'client_id'
     ];
 
     /**
@@ -88,12 +87,20 @@ class User extends Authenticatable
     }
 
     /**
-     * Signed Photo on AWS S3. 
+     * Avatar photo from S3. 
      */
     public function getAvatarAttribute(): String
     {
         return $this->photo
             ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1))
             : '/favicon.png';
+    }
+
+    /**
+     * Get the client associated with the user.
+     */
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class)->withTrashed();
     }
 }

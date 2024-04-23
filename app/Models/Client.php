@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Client extends Model
@@ -34,6 +33,14 @@ class Client extends Model
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class)->withTrashed();
+    }
+
+    /**
+     * Get the user associated with the client.
+     */
+    public function user(): HasOne
+    {
+        return $this->hasOne(User::class)->withTrashed();
     }
     
 }
