@@ -1,13 +1,14 @@
 <?php
 
-use App\Http\Controllers\Auth\PasswordController;
-use App\Http\Controllers\ClientsController;
-use App\Http\Controllers\ContractsClientsController;
-use App\Http\Controllers\GetController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\UsersController;
-use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GetController;
+use App\Http\Controllers\UsersController;
+use App\Http\Controllers\ClientsController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\ClientAccessesControllers;
+use App\Http\Controllers\ContractsClientsController;
+use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,14 +39,29 @@ Route::middleware('auth', 'permission:system access')->group(function () {
 
 
     Route::prefix('clients')->name('clients.')->group(function () {
+
         Route::controller(ClientsController::class)->group(function() {
+
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show client');
+            
             Route::middleware('permission:write client')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::delete('{id}', 'destroy')->name('destroy');
                 Route::post('user-store', 'userStore')->name('user.store')->middleware(HandlePrecognitiveRequests::class);
             });
+
+        });
+
+        Route::controller(ClientAccessesControllers::class)->prefix('accesses')->name('accesses.')->group(function () {
+
+            Route::middleware('permission:write client')->prefix('{id}')->group(function () {
+                Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
+                Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
+                Route::put('{client_id}/update', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
+                Route::put('password', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
+            });
+
         });
     });
 

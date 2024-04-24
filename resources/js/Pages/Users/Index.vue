@@ -3,6 +3,7 @@ import { ref, onUpdated, onMounted } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
+import Breadcrumbs from '@/Components/Breadcrumbs.vue';
 import Form from '@/Pages/Users/Partials/Form.vue';
 import Password from './Partials/Password.vue';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
@@ -23,6 +24,9 @@ const props = defineProps({
     roles: {
         type: Object,
         required: true
+    },
+    breadcrumbs: {
+        type: Array
     }
 })
 
@@ -78,7 +82,9 @@ const destroy = (props) => store.delete(props);
 <template>
     <div>
         <Head title="Usuários"></Head>
-        
+
+        <breadcrumbs :links="breadcrumbs"></breadcrumbs>
+
         <ApplicationTitle
             title="Usuários"
             subtitle="Gerencie os usuários do sistema."
@@ -192,7 +198,7 @@ const destroy = (props) => store.delete(props);
         </q-card>
 
         <template v-if="canWrite">
-            <Form :roles="roles" v-if="$page.props.auth.user.roles.some(v => v.name == 'super-admin')"></Form>
+            <Form :roles="roles"></Form>
             <Password></Password>
         </template>
     </div>

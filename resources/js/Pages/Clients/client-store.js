@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import axios from 'axios';
 
 import { useForm } from 'laravel-precognition-vue-inertia';
-import { copyToClipboard } from 'quasar'
 
 import { useConfigStore } from '@/stores/config';
 
@@ -12,7 +11,6 @@ export const useClientStore = defineStore('clientStore', {
         data: [],
         isFullscreen: false,
         modal: false,
-        userModal: false,
         visibleColumns: ['name', 'cnpj', 'contact', 'email', 'actions'],
         columns: [
             { name: 'actions', label: '', align: 'center' },
@@ -65,15 +63,6 @@ export const useClientStore = defineStore('clientStore', {
                 city_id: data.city_id
             });
             this.modal = true;
-        },
-        userForm(data) {
-            this.form = useForm('post', route('clients.user.store', data.id), {
-                name: null,
-                email: null,
-                password: null
-            });
-
-            this.userModal = true;
         },
         searchStates(id) {
             this.clearStatesCities();
@@ -147,27 +136,6 @@ export const useClientStore = defineStore('clientStore', {
                     this.configStore.notify('Ação não autorizada', 'negative');
                 }
             })
-        },
-        generatePassword() {
-            let password = ''
-            const keys = {
-                string: "abcdefghijklmnopqrstuvwxyz",
-                number: "0123456789",
-                symbol: "!@#$%?"
-            }
-            for (let i = 0; i < 3; i++) {
-                password += keys.string[Math.floor(Math.random() * keys.string.length)].toUpperCase();
-            }
-            password += keys.symbol[Math.floor(Math.random() * keys.symbol.length)];
-            for (let i = 0; i < 4; i++) {
-                password += keys.number[Math.floor(Math.random() * keys.number.length)];
-            }
-            for (let i = 0; i < 3; i++) {
-                password += keys.string[Math.floor(Math.random() * keys.string.length)];
-            }
-            password += keys.symbol[Math.floor(Math.random() * keys.symbol.length)];
-            this.form.password = password
-            copyToClipboard(password).then(() => this.configStore.notify('Senha copiada para área de trasnferência!') )
         }
     }
 })

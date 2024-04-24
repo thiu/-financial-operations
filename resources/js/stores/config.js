@@ -7,7 +7,8 @@ export const useConfigStore = defineStore('config', {
         q: useQuasar(),
         darkMode: usePage().props.auth.user.dark_mode,
         leftDrawerOpen: false,
-        active: ''
+        active: '',
+        breadcrumbs: {},
     }),
     actions: {
         toggleLeftDrawer () {

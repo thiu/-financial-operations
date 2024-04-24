@@ -27,11 +27,16 @@ class UsersController extends Controller
             'roles' => Cache::remember('roles', 43200, function () {
                 return Role::where('name', '!=', 'system-access')->pluck('name');
             }),
+            'breadcrumbs' => [
+                ['label' => '', 'link' => "profile.index", 'icon' => 'home'],
+                ['label' => 'Usuários', 'link' => '', 'icon' => 'manage_accounts']
+            ],
             'users' => User::select(
                 'id',
                 'name',
                 'email'
             )
+            ->whereNull('client_id')
             ->with(['roles' => fn ($q) => $q->select('name')->where('name', '!=', 'system-access')])
             ->when($request->sort, function ($q) {
                 $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
@@ -45,7 +50,7 @@ class UsersController extends Controller
     }
 
     /**
-     * Create a new iser
+     * Create a new user
      */
     public function store(UserRequest $request): RedirectResponse
     {

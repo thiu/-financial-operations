@@ -1,10 +1,11 @@
 <script setup>
 import { ref, onUpdated, onMounted } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3'
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
+import Breadcrumbs from '@/Components/Breadcrumbs.vue';
 import Form from '@/Pages/Clients/Partials/Form.vue';
-import FormUser from '@/Pages/Clients/Partials/FormUser.vue';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
 
 import { useClientStore } from '@/Pages/Clients/client-store';
@@ -23,10 +24,16 @@ const props = defineProps({
     countries: {
         type: Array,
         required: true
+    },
+    breadcrumbs: {
+        type: Array
     }
 })
 
-onMounted(() => store.data = props.clients.data);
+onMounted(() => {
+    store.data = props.clients.data;
+    store.configStore.breadcrumbs = props.breadcrumbs;
+});
 onUpdated(() => store.data = props.clients.data);
 
 const pagination = ref({
@@ -73,7 +80,9 @@ const destroy = (props) => store.delete(props);
 <template>
     <div>
         <Head title="Clientes"></Head>
-        
+
+        <breadcrumbs :links="breadcrumbs"></breadcrumbs>
+  
         <ApplicationTitle
             title="Clientes"
             subtitle="Gerencie os clientes da empresa."
@@ -152,19 +161,20 @@ const destroy = (props) => store.delete(props);
                             </q-tooltip>
                         </q-btn>
 
-                        <q-btn
-                            square
-                            color="info"
-                            outline
-                            dense
-                            icon="person"
-                            class="q-mr-sm"
-                            @click="store.userForm(props.row)"
-                        >
-                            <q-tooltip class="bg-info text-body2">
-                                Acessos
-                            </q-tooltip>
-                        </q-btn>
+                        <Link :href="route('clients.accesses.index', props.row.id)">
+                            <q-btn
+                                square
+                                color="info"
+                                outline
+                                dense
+                                icon="person"
+                                class="q-mr-sm"
+                            >
+                                <q-tooltip class="bg-info text-body2">
+                                    Acessos
+                                </q-tooltip>
+                            </q-btn>
+                        </Link>
 
                         <DialogConfirmation
                             dense
@@ -183,7 +193,6 @@ const destroy = (props) => store.delete(props);
         </q-card>
 
         <Form :countries="countries" v-if="canWrite"></Form>
-        <FormUser></FormUser>
     </div>
 </template>
 

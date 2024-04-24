@@ -1,5 +1,6 @@
 <script setup>
 import { useUserStore } from '@/Pages/Users/user-store';
+import { ref } from 'vue';
 
 const store = useUserStore();
 
@@ -8,6 +9,8 @@ const submit = () => {
         store.password();
     }
 }
+
+const isPwd = ref(true);
 </script>
 
 <template>
@@ -30,11 +33,21 @@ const submit = () => {
                             class="q-px-sm col-12"
                             label="Senha" 
                             v-model="store.form.password"
+                            :type="isPwd ? 'password' : 'text'"
                             @blur="store.form.validate('password')"
                             :error-message="store.form.errors.password"
                             :error="store.form.invalid('password')"
                             hide-bottom-space
-                        />
+                        >
+                            <template v-slot:after>
+                                <q-icon
+                                    dense
+                                    :name="isPwd ? 'visibility_off' : 'visibility'"
+                                    class="cursor-pointer"
+                                    @click="isPwd = !isPwd"
+                                />
+                            </template>
+                        </q-input>
                     </div>
                 </q-card-section>
                 

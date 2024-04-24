@@ -2,6 +2,8 @@
 import { useConfigStore } from '@/stores/config';
 import { Link } from '@inertiajs/vue3';
 
+import Breadcrumbs from '@/Components/Breadcrumbs.vue';
+
 const configStore = useConfigStore()
 
 const toggleLeftDrawer = configStore.toggleLeftDrawer;
@@ -11,10 +13,13 @@ const toggleDarkMode = configStore.toggleDarkMode;
 
 <template>
     <q-header reveal elevated class="bg-primary text-white" >
-        <q-toolbar class="justify-between">
-            <q-btn dense flat round icon="menu" @click="toggleLeftDrawer" />
+        <q-toolbar class="">
+            <q-btn dense flat round icon="menu" @click="toggleLeftDrawer">
+            </q-btn>
 
-            <q-btn flat round dense icon="settings" class="q-ma-sm">
+            <breadcrumbs :links="configStore.breadcrumbs"></breadcrumbs>
+
+            <q-btn flat round dense icon="settings" class="q-ma-sm absolute-right">
                 <q-menu>
                     <div class="row no-wrap q-py-sm">
 

@@ -10,7 +10,7 @@ defineProps({
 
 <template>
     <q-img
-        :src="!$q.dark.isActive ? 'img/Logotipo_COYDER_RGB_Negativo.png' : '/img/Logotipo_COYDER_RGB_Positivo.png'"
+        :src="!$q.dark.isActive ? '/img/Logotipo_COYDER_RGB_Negativo.png' : '/img/Logotipo_COYDER_RGB_Positivo.png'"
         spinner-color="white"
         :style="`max-width: ${size}px`"
     />

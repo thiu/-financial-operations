@@ -25,6 +25,10 @@ class ClientsController extends Controller
             'countries' => Cache::remember('countries', 43200, function () {
                 return Country::select('name', 'id')->get();
             }),
+            'breadcrumbs' => [
+                ['label' => '', 'link' => "profile.index", 'icon' => 'home'],
+                ['label' => 'Clientes', 'link' => 'clients.index', 'icon' => 'business']
+            ],
             'clients' => Client::select(
                             'id',
                             'name',

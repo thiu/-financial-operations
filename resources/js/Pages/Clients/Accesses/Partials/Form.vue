@@ -1,0 +1,102 @@
+<script setup>
+import { useClientAccessStore } from '@/Pages/Clients/Accesses/client-access-store';
+import { ref } from 'vue';
+
+const store = useClientAccessStore();
+
+defineProps({})
+
+const submit = () => {
+    if(!store.form.hasErrors) {
+        if(store.form.id) {
+            store.update();
+        } else {
+            store.store();
+        }
+    }
+}
+
+const isPwd = ref(true);
+</script>
+
+<template>
+
+    <q-dialog v-model="store.modal" transition-show="flip-down" transition-hide="rotate" persistent>
+        <q-card>
+            
+            <q-card-section class="row items-center q-pb-none">
+                <div class="text-h6">
+                    <template v-if="store.form.id">Edição</template> 
+                    <template v-else>Cadastro</template> 
+                    de Usuário
+                </div>
+                <q-space />
+                <q-btn icon="close" flat round dense v-close-popup />
+            </q-card-section>
+
+            <form @submit.prevent="submit">
+                <q-card-section>
+                    <div class="row">
+                        <q-input
+                            class="q-px-sm col-12"
+                            label="Nome" 
+                            v-model="store.form.name"
+                            @blur="store.form.validate('name')"
+                            :error-message="store.form.errors.name"
+                            :error="store.form.invalid('name')"
+                            hide-bottom-space
+                        />
+                        <q-input
+                            class="q-px-sm col-12"
+                            label="E-mail" 
+                            v-model="store.form.email"
+                            @blur="store.form.validate('email')"
+                            :error-message="store.form.errors.email"
+                            :error="store.form.invalid('email')"
+                            hide-bottom-space
+                        />        
+                        <q-input
+                            v-if="!store.form.id"
+                            class="q-px-sm col-12"
+                            label="Senha" 
+                            v-model="store.form.password"
+                            :type="isPwd ? 'password' : 'text'"
+                            @blur="store.form.validate('password')"
+                            :error-message="store.form.errors.password"
+                            :error="store.form.invalid('password')"
+                            hide-bottom-space
+                        >
+                            <template v-slot:after>
+                                <q-icon
+                                    dense
+                                    :name="isPwd ? 'visibility_off' : 'visibility'"
+                                    class="cursor-pointer"
+                                    @click="isPwd = !isPwd"
+                                />
+                            </template>
+                        </q-input>
+                    </div>
+                </q-card-section>
+                
+                <q-card-actions align="between" class="q-pt-none q-px-md q-pb-md">
+
+                    <q-btn
+                        v-if="!store.form.id"
+                        color="secondary"
+                        label="Gerar"
+                        @click="store.generatePassword(), store.form.validate('password')"
+                    />
+
+                    <q-btn
+                        color="primary"
+                        label="Salvar"
+                        type="submit"
+                        :disabled="store.form.processing || !store.form.isDirty"
+                    />
+                </q-card-actions>
+            </form>
+
+        </q-card>
+    </q-dialog>
+
+</template>

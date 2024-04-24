@@ -43,7 +43,16 @@ class RolesAndPermissionsSeeder extends Seeder
         // show clients
         Role::firstOrCreate(['name' => 'show-clients'])->givePermissionTo(['show client']);
         
-        
+        // checklist
+        Permission::firstOrCreate(['name' => 'show checklist']);
+        Permission::firstOrCreate(['name' => 'write checklist']);
+        Permission::firstOrCreate(['name' => 'upload checklist']);
+        // manage checklist
+        Role::firstOrCreate(['name' => 'manage-checklist'])->givePermissionTo(['show checklist', 'write checklist', 'write checklist', 'upload checklist']);
+        // show checklist
+        Role::firstOrCreate(['name' => 'show-checklist'])->givePermissionTo(['show checklist', 'upload checklist']);
+
+
         // // client contracts
         // Permission::firstOrCreate(['name' => 'show client contract']);
         // Permission::firstOrCreate(['name' => 'write client contract']);
