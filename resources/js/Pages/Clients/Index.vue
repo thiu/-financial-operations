@@ -80,13 +80,8 @@ const destroy = (props) => store.delete(props);
 <template>
     <div>
         <Head title="Clientes"></Head>
-
-        <breadcrumbs :links="breadcrumbs"></breadcrumbs>
   
-        <ApplicationTitle
-            title="Clientes"
-            subtitle="Gerencie os clientes da empresa."
-        >
+        <ApplicationTitle>
             <template v-slot:top v-if="canWrite">
                 <div class="col text-right flex content-center justify-end">
                     <q-btn label="Novo" color="primary" dense @click="store.newForm()" />

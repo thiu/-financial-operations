@@ -27,7 +27,9 @@ export const useUserStore = defineStore('userStore', {
             this.form = useForm('post', route('users.store'), {
                 name: null,
                 email: null,
+                cellphone: null,
                 password: null,
+                admin: false,
                 show_roles: [],
                 manage_roles: []
             });
@@ -38,14 +40,19 @@ export const useUserStore = defineStore('userStore', {
                 id: data.id,
                 name: data.name,
                 email: data.email,
+                cellphone: data.cellphone,
+                admin: false,
                 show_roles: [],
                 manage_roles: []
             });
             data.roles.forEach(v => {
+                if(v.name == 'super-admin') {
+                    this.form.admin = true;
+                }
                 if(v.name.startsWith('sh')) {
-                    this.form.show_roles.push(v.name)
+                    this.form.show_roles.push(v.name);
                 } else if(v.name.startsWith('ma')) {
-                    this.form.manage_roles.push(v.name)
+                    this.form.manage_roles.push(v.name);
                 }
             });
             this.modal = true;

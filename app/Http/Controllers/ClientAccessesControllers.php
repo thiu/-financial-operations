@@ -93,4 +93,24 @@ class ClientAccessesControllers extends Controller
             "data" => $data
         ]);
     }
+
+    /**
+     * Delete client user by ID
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        $user = User::find($id);
+        $user->syncRoles([]);
+        $user->delete();
+
+        Logger::info(
+            "Registro {$id} deletado com sucesso.",
+            ['id' => $id, 'status' => 200]
+        );
+
+        return response()->json([
+            "message" => "Registro {$id} deletado sucesso."
+        ]);
+    }
+    
 }

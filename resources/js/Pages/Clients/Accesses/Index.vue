@@ -3,7 +3,6 @@ import { ref, onUpdated, onMounted } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
-import Breadcrumbs from '@/Components/Breadcrumbs.vue';
 import Form from '@/Pages/Clients/Accesses/Partials/Form.vue';
 import Password from './Partials/Password.vue';
 
@@ -84,12 +83,7 @@ const destroy = (props) => store.delete(props);
     <div>
         <Head title="Clientes"></Head>
 
-        <breadcrumbs :links="breadcrumbs"></breadcrumbs>
-
-        <ApplicationTitle
-            :title="`Acessos de ${client.name}`"
-            subtitle="Gerencie os acessos do cliente"
-        >
+        <ApplicationTitle>
             <template v-slot:top v-if="canWrite">
                 <div class="col text-right flex content-center justify-end">
                     <q-btn label="Novo" color="primary" dense @click="store.newForm()" />

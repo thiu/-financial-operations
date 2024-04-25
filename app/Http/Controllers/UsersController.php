@@ -34,7 +34,8 @@ class UsersController extends Controller
             'users' => User::select(
                 'id',
                 'name',
-                'email'
+                'email',
+                'cellphone'
             )
             ->whereNull('client_id')
             ->with(['roles' => fn ($q) => $q->select('name')->where('name', '!=', 'system-access')])
@@ -55,7 +56,10 @@ class UsersController extends Controller
     public function store(UserRequest $request): RedirectResponse
     {
         $data = User::create($request->all());
-        $data->syncRoles([$request->show_roles, $request->manage_roles]);
+
+        $request->admin
+            ? $data->syncRoles(['super-admin'])
+            : $data->syncRoles([$request->show_roles, $request->manage_roles]);
         $data->assignRole('system-access');
         
         Logger::info(
@@ -77,7 +81,10 @@ class UsersController extends Controller
     {
         $data = User::findOrFail($id);
         $data->update($request->all());
-        $data->syncRoles([$request->show_roles, $request->manage_roles]);
+        
+        $request->admin
+            ? $data->syncRoles(['super-admin'])
+            : $data->syncRoles([$request->show_roles, $request->manage_roles]);
         $data->assignRole('system-access');
 
         Logger::info(
@@ -121,7 +128,7 @@ class UsersController extends Controller
     /**
      * Delete user by ID
      */
-    public function destroy($id): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
         $user = User::find($id);
         $user->syncRoles([]);

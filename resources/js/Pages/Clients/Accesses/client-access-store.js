@@ -80,7 +80,7 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
             })
         },
         delete(props) {
-            axios.delete(route('clients.destroy', props.id)).then(res => {
+            axios.delete(route('clients.accesses.destroy', props.id)).then(res => {
                 this.configStore.notify(res.data.message, 'positive');
                 let i = this.data.findIndex(v => v.id == props.id);
                 this.data.splice(i, 1);

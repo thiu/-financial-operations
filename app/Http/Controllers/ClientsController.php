@@ -96,7 +96,7 @@ class ClientsController extends Controller
      /**
      * Delete client by ID
      */
-    public function destroy($id): JsonResponse
+    public function destroy(int $id): JsonResponse
     {
         Client::destroy($id);
 

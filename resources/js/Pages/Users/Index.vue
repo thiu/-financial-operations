@@ -3,7 +3,6 @@ import { ref, onUpdated, onMounted } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
-import Breadcrumbs from '@/Components/Breadcrumbs.vue';
 import Form from '@/Pages/Users/Partials/Form.vue';
 import Password from './Partials/Password.vue';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
@@ -32,7 +31,8 @@ const props = defineProps({
 
 onMounted(() => {
     store.data = props.users.data
-    store.roles = props.roles
+    store.roles = props.roles,
+    store.configStore.breadcrumbs = props.breadcrumbs
 });
 
 onUpdated(() =>  store.data = props.users.data)
@@ -83,12 +83,7 @@ const destroy = (props) => store.delete(props);
     <div>
         <Head title="Usuários"></Head>
 
-        <breadcrumbs :links="breadcrumbs"></breadcrumbs>
-
-        <ApplicationTitle
-            title="Usuários"
-            subtitle="Gerencie os usuários do sistema."
-        >
+        <ApplicationTitle>
             <template v-slot:top>
                 <div class="col text-right flex content-center justify-end">
                     <q-btn label="Novo" color="primary" dense @click="store.newForm()" v-if="canWrite" />

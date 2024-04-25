@@ -59,6 +59,16 @@ const isPwd = ref(true);
                             :error-message="store.form.errors.email"
                             :error="store.form.invalid('email')"
                             hide-bottom-space
+                        />   
+                        <q-input
+                            class="q-px-sm col-12"
+                            label="Celular" 
+                            v-model="store.form.cellphone"
+                            @blur="store.form.validate('cellphone')"
+                            :error-message="store.form.errors.cellphone"
+                            :error="store.form.invalid('cellphone')"
+                            hide-bottom-space
+                            mask="(##) #####-####"
                         />        
                         <q-input
                             v-if="!store.form.id"
@@ -80,22 +90,30 @@ const isPwd = ref(true);
                                 />
                             </template>
                         </q-input>
-                        <q-select
-                            class="q-px-sm col-12"
-                            label="Permissões Visuais"
-                            v-model="store.form.show_roles"
-                            multiple
-                            :options="roles.filter(v => v.startsWith('sh'))"
-                            hide-bottom-space
+                        <q-checkbox
+                            class="q-pt-sm col-12"
+                            v-model="store.form.admin"
+                            label="Super Admin"
+                            color="primary"
                         />
-                        <q-select
-                            class="q-px-sm col-12"
-                            label="Permissões de Escrita"
-                            v-model="store.form.manage_roles"
-                            multiple
-                            :options="roles.filter(v => v.startsWith('ma'))"
-                            hide-bottom-space
-                        />
+                        <template v-if="!store.form.admin">
+                            <q-select
+                                class="q-px-sm col-12"
+                                label="Permissões Visuais"
+                                v-model="store.form.show_roles"
+                                multiple
+                                :options="roles.filter(v => v.startsWith('sh'))"
+                                hide-bottom-space
+                            />
+                            <q-select
+                                class="q-px-sm col-12"
+                                label="Permissões de Escrita"
+                                v-model="store.form.manage_roles"
+                                multiple
+                                :options="roles.filter(v => v.startsWith('ma'))"
+                                hide-bottom-space
+                            />
+                        </template>
                     </div>
                 </q-card-section>
                 
@@ -112,7 +130,7 @@ const isPwd = ref(true);
                         color="primary"
                         label="Salvar"
                         type="submit"
-                        :disabled="store.form.processing || !store.form.isDirty"
+                        :disabled="store.form.processing"
                     />
                 </q-card-actions>
             </form>

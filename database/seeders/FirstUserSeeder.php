@@ -19,7 +19,8 @@ class FirstUserSeeder extends Seeder
             ['id'=>1,
             'name' => 'Thiago Rocha Soares',
             'email'=> 'thiago.soares@coyder.com.br',
-            'password'=> 123456
+            'password'=> 123456,
+            'cellphone' => '(11) 93304-9483'
         ]);
     }
 }

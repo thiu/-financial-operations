@@ -54,14 +54,13 @@ Route::middleware('auth', 'permission:system access')->group(function () {
         });
 
         Route::controller(ClientAccessesControllers::class)->prefix('accesses')->name('accesses.')->group(function () {
-
             Route::middleware('permission:write client')->prefix('{id}')->group(function () {
                 Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{client_id}/update', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('password', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
+                Route::delete('destroy', 'destroy')->name('destroy');
             });
-
         });
     });
 
