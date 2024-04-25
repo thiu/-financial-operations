@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\ClientsScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -27,6 +30,11 @@ class Client extends Model
         'city_id'
     ];
 
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new ClientsScope);
+    }
+
     /**
      * Get the city associated with the client.
      */
@@ -38,9 +46,9 @@ class Client extends Model
     /**
      * Get the user associated with the client.
      */
-    public function user(): HasOne
+    public function users(): BelongsToMany
     {
-        return $this->hasOne(User::class)->withTrashed();
+        return $this->belongsToMany(User::class);
     }
     
 }

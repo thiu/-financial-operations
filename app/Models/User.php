@@ -5,6 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -28,8 +30,7 @@ class User extends Authenticatable
         'cellphone',
         'password',
         'dark_mode',
-        'photo',
-        'client_id'
+        'photo'
     ];
 
     /**
@@ -98,10 +99,10 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the client associated with the user.
+     * Get the clients associated with the user.
      */
-    public function client(): BelongsTo
+    public function clients(): BelongsToMany
     {
-        return $this->belongsTo(Client::class)->withTrashed();
+        return $this->belongsToMany(Client::class);
     }
 }

@@ -1,25 +1,22 @@
 <script setup>
-import { Head  } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
 import { ref, onUpdated, onMounted } from 'vue';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
-import PersonalDocumentsTab from './Partials/PersonalDocumentsTab.vue';
-import SalariedAndPublicEmployeeTab from './Partials/SalariedAndPublicEmployeeTab.vue';
-import BusinessmanTab from './Partials/BusinessmanTab.vue';
-import RentalIncomeTab from './Partials/RentalIncomeTab.vue';
-import PropertyTab from './Partials/PropertyTab.vue';
 
 import { useCreditAnalysisStore } from './credit-analysis-store';
 
 const store = useCreditAnalysisStore();
-
-const splitterModel = ref(25);
 
 const props = defineProps({
     // canWrite: {
     //     type: Boolean,
     //     required: true
     // },
+    clients: {
+        type: Object,
+        required: true
+    },
     breadcrumbs: {
         type: Array,
         required: true
@@ -27,8 +24,49 @@ const props = defineProps({
 })
 
 onMounted(() => {
-    store.configStore.breadcrumbs = props.breadcrumbs;
+    store.data = props.clients.data
+    store.configStore.breadcrumbs = props.breadcrumbs
 });
+
+onUpdated(() => store.data = props.clients.data);
+
+const pagination = ref({
+    sortBy: null,
+    descending: true,
+    page: props.clients.current_page,
+    rowsPerPage: props.clients.per_page,
+    rowsNumber: props.clients.total
+});
+
+const onRequest = (props) => {
+    const { page, rowsPerPage, sortBy, descending } = props.pagination;
+    
+    router.visit(route('documents.credit-analysis.index'), {
+        method: 'post',
+        data: {
+            page: page,
+            search: store.filter,
+            sort: sortBy,
+            descending: descending,
+            per_page: rowsPerPage
+        },
+        replace: true,
+        preserveState: true,
+        preserveScroll: true,
+        only: ['clients'],
+        headers: {},
+        errorBag: null,
+        forceFormData: false,
+        onStart: () => store.loading = true,
+        onProgress: () => store.loading = true,
+        onFinish: () =>  store.loading = false
+    });
+
+    pagination.value.page = page;
+    pagination.value.rowsPerPage = rowsPerPage;
+    pagination.value.sortBy = sortBy;
+    pagination.value.descending = descending;
+}
 
 </script>
 
@@ -40,98 +78,101 @@ onMounted(() => {
 
         <q-separator />
 
-        <template v-if="$q.screen.width < 880">
-            <q-tree
-                :nodes="store.menus"
-                node-key="label"
-                selected-color="primary"
-                v-model:selected="store.selected"
-                default-expand-all
-                no-selection-unset
-            />
-
-            <q-tab-panels
-                v-model="store.selected"
-                animated
-                transition-prev="jump-up"
-                transition-next="jump-up"
+        <q-card>
+            <q-table
+                flat
+                bordered
+                :class="{ 'my-sticky-header-table' : !store.isFullscreen }"
+                :rows="store.data"
+                :rows-per-page-options="[20, 35, 50]"
+                :columns="store.columns"
+                row-key="id"
+                :visible-columns="store.visibleColumns"
+                :filter="store.filter"  
+                title="Clientes"
+                :loading="store.loading"
+                @request="onRequest"
+                v-model:pagination="pagination"
+                v-model:fullscreen="store.isFullscreen"
             >
-                <q-tab-panel name="Documentos">
-                    <div class="text-h6 q-mb-sm">CHECKLIST ANÁLISE DE CRÉDITO</div>
-                    <p>Anexar os documentos que possuir da lista acima.</p>
-                </q-tab-panel>
+                <template v-slot:top>
+                    <q-select
+                        v-model="store.visibleColumns"
+                        multiple
+                        outlined
+                        dense
+                        options-dense
+                        :display-value="$q.lang.table.columns"
+                        emit-value
+                        map-options
+                        :options="store.columns.filter(f => f.name != 'actions')"
+                        option-value="name"
+                        options-cover
+                        style="min-width: 150px"
+                    />
 
-                <q-tab-panel name="Documentação Pessoal">
-                    <personal-documents-tab></personal-documents-tab>
-                </q-tab-panel>
-
-                <q-tab-panel name="Assalariado e Funcionário Público">
-                    <salaried-and-public-employee-tab></salaried-and-public-employee-tab>
-                </q-tab-panel>
-
-                <q-tab-panel name="Empressário">
-                    <businessman-tab></businessman-tab>
-                </q-tab-panel>
-
-                <q-tab-panel name="Renda de Aluguel">
-                    <rental-income-tab></rental-income-tab>
-                </q-tab-panel>
-
-                <q-tab-panel name="Imovel">
-                    <property-tab></property-tab>
-                </q-tab-panel>
-
-            </q-tab-panels>
-        </template>
-
-        <q-splitter v-else v-model="splitterModel" style="height: auto" >
-
-            <template v-slot:before>
-                <q-tree
-                    :nodes="store.menus"
-                    node-key="label"
-                    selected-color="primary"
-                    v-model:selected="store.selected"
-                    default-expand-all
-                    no-selection-unset
-                />
-            </template>
-
-            <template v-slot:after>
-                <q-tab-panels
-                    v-model="store.selected"
-                    animated
-                    transition-prev="jump-up"
-                    transition-next="jump-up"
-                >
-                    <q-tab-panel name="Documentos">
-                        <div class="text-h6 q-mb-sm">CHECKLIST ANÁLISE DE CRÉDITO</div>
-                        <p>Anexar os documentos que possuir da lista ao lado.</p>
-                    </q-tab-panel>
+                    <q-space />
                     
-                    <q-tab-panel name="Documentação Pessoal">
-                        <personal-documents-tab></personal-documents-tab>
-                    </q-tab-panel>
+                    <q-input  dense debounce="300" v-model="store.filter" placeholder="Pesquisar">
+                        <template v-slot:append>
+                            <q-icon name="search" />
+                        </template>
+                    </q-input>
 
-                    <q-tab-panel name="Assalariado e Funcionário Público">
-                        <salaried-and-public-employee-tab></salaried-and-public-employee-tab>
-                    </q-tab-panel>
+                    <q-btn
+                        flat
+                        round
+                        dense
+                        :icon="store.isFullscreen ? 'fullscreen_exit' : 'fullscreen'"
+                        @click="store.isFullscreen = !store.isFullscreen"
+                        class="q-ml-md"
+                    />
+                </template>
+                
+                <template v-slot:body-cell-actions="props">
+                    <q-td :props="props">
+                        <q-btn 
+                            square
+                            color="primary"
+                            outline
+                            dense
+                            icon="backup"
+                            class="q-mr-sm"
+                        >
+                            <q-tooltip class="bg-primary text-body2">
+                                Upload
+                            </q-tooltip>
+                        </q-btn>
 
-                    <q-tab-panel name="Empressário">
-                        <businessman-tab></businessman-tab>
-                    </q-tab-panel>
+                    </q-td>
+                </template>
 
-                    <q-tab-panel name="Renda de Aluguel">
-                        <rental-income-tab></rental-income-tab>
-                    </q-tab-panel>
-                    
-                    <q-tab-panel name="Imovel">
-                        <property-tab></property-tab>
-                    </q-tab-panel>
-
-                </q-tab-panels>
-            </template>
-        </q-splitter>
+            </q-table>
+        </q-card>
 
     </div>
 </template>
+
+<style lang="sass">
+
+.q-dark .my-sticky-header-table thead tr:first-child 
+    background-color:  $dark
+
+.my-sticky-header-table
+  max-height: 77vh
+
+  thead tr:first-child 
+    background-color: #fff
+
+  thead tr th
+    position: sticky
+    z-index: 1
+  thead tr:first-child th
+    top: 0
+
+  &.q-table--loading thead tr:last-child th
+    top: 48px
+
+  tbody
+    scroll-margin-top: 48px
+</style>

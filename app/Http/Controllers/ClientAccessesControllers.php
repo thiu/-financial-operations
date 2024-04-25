@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AttachUserClientRequest;
 use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -31,10 +32,11 @@ class ClientAccessesControllers extends Controller
                             'id',
                             'name',
                             'email',
-                            'cellphone',
-                            'client_id'
+                            'cellphone'
                         )
-                        ->whereClientId($request->id)
+                        ->whereHas('clients', function($q) use ($request) {
+                            $q->whereId($request->id);
+                        })
                         ->when($request->sort, function($q) {
                             $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
                                 ? 'desc' 
@@ -113,6 +115,24 @@ class ClientAccessesControllers extends Controller
         return response()->json([
             "message" => "Registro {$id} deletado sucesso."
         ]);
+    }
+    
+     /**
+     * Attach existing user for client
+     */
+    public function attach(AttachUserClientRequest $request, int $id): RedirectResponse
+    {
+        $data = User::find($request->user_id);
+        $data->clients()->syncWithoutDetaching($id);
+        Logger::info(
+            "Usuário anexado com sucesso.",
+            [
+                'request' => $request->all(),
+                'data' => $data,
+                'status' => 201
+            ]
+        );
+        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Registro cadastrado com sucesso.");
     }
     
 }

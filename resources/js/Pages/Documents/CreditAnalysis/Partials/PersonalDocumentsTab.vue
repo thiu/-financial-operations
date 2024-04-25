@@ -29,7 +29,7 @@ const store = useCreditAnalysisStore();
                 </q-item-section>
 
                 <q-item-section side>
-                    <q-icon name="info" color="green" />
+                    <q-btn label="Enviar" color="primary" dense @click="store.upload()" />
                 </q-item-section>
             </q-item>
 

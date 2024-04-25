@@ -11,8 +11,11 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
         configStore: useConfigStore(),
         data: [],
         client: {},
+        search: null,
+        searchedUsers: [],
         isFullscreen: false,
         modal: false,
+        modalAttach: false,
         passwordModal: false,
         visibleColumns: ['name', 'email', 'cellphone', 'actions'],
         columns: [
@@ -21,7 +24,7 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
             { name: 'email', required: false, label: 'Email', align: 'center', field: row => row.email, format: val => `${val}`, sortable: true },
             { name: 'cellphone', required: false, label: 'Celular', align: 'center', field: row => row.cellphone, format: val => `${val}`, sortable: true }
         ],
-        form: {}
+        form: {},
     }),
     actions: {
         newForm() {
@@ -42,6 +45,22 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
             });
             this.modal = true;
         },
+        attachUser() {
+            this.form = useForm('put', route('clients.accesses.attach', {id: this.client.id}), {
+                user_id: null
+            });
+            this.modalAttach = true;
+        },
+        searchUser(value) {
+            axios.get(route('get.usersbyname', {search: value})).then(res => {
+                console.log(res)
+                this.searchedUsers = res.data            
+            }).catch(e => {
+                if(e.response.status == 403) {
+                    this.configStore.notify('Ação não autorizada', 'negative');
+                }
+            })
+        },
         passwordForm(data) {
             this.form = useForm('put', route('clients.accesses.password', data.id), {
                 id: data.id,
@@ -54,6 +73,7 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
                 onError: (props) => this.configStore.notifyErrors(props),
                 onSuccess: (res) => {
                     this.modal = false;
+                    this.modalAttach = false;
                     this.configStore.notify(res.props.flash.message, 'positive');
                     this.form.reset();
                 }

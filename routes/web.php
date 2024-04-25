@@ -46,7 +46,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::delete('{id}', 'destroy')->name('destroy');
-                Route::post('user-store', 'userStore')->name('user.store')->middleware(HandlePrecognitiveRequests::class);
+                // Route::post('user-store', 'userStore')->name('user.store')->middleware(HandlePrecognitiveRequests::class);
             });
         });
 
@@ -57,6 +57,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
                 Route::put('{client_id}/update', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('password', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
                 Route::delete('destroy', 'destroy')->name('destroy');
+                Route::put('attach/client/user', 'attach')->name('attach')->middleware(HandlePrecognitiveRequests::class);
             });
         });
     });
@@ -103,6 +104,9 @@ Route::middleware('auth', 'permission:system access')->group(function () {
         Route::controller(GetController::class)->group(function () {
             Route::get('states', 'states')->name('states');
             Route::get('cities', 'cities')->name('cities');
+            Route::middleware('permission:write client')->group(function () {
+                Route::get('users-by-name', 'usersByName')->name('usersbyname');
+            });
         });
     });
 

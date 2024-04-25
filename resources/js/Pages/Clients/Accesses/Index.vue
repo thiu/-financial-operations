@@ -5,6 +5,7 @@ import { Head, router } from '@inertiajs/vue3';
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
 import Form from '@/Pages/Clients/Accesses/Partials/Form.vue';
 import Password from './Partials/Password.vue';
+import AttachUser from './Partials/AttachUser.vue';
 
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
 
@@ -88,6 +89,7 @@ const destroy = (props) => store.delete(props);
             <template v-slot:top v-if="canWrite">
                 <div class="col text-right flex content-center justify-end">
                     <q-btn label="Novo" color="primary" dense @click="store.newForm()" />
+                    <q-btn label="Anexar" color="primary" dense class="q-ml-sm" @click="store.attachUser()" />
                 </div>
             </template>
         </ApplicationTitle>
@@ -192,6 +194,7 @@ const destroy = (props) => store.delete(props);
         <template v-if="canWrite">
             <Form></Form>
             <Password></Password>
+            <AttachUser></AttachUser>
         </template>
 
     </div>
