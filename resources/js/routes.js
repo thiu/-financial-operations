@@ -1,34 +1,19 @@
 export default [
-    // {
-    //     roles: [
-    //         'show-client-contracts', 'manage-client-contracts'
-    //     ],
-    //     title: 'Contratos',
-    //     icon: 'handshake',
-    //     subtitles: [
-    //         {
-    //             roles: ['show-client-contracts', 'manage-client-contracts'],
-    //             icon: 'work',
-    //             name: 'Clientes',
-    //             route: 'contracts.clients.index'
-    //         },
-    //     ],
-    // },
-    // {
-    //     roles: [
-    //         'show-employee-contracts', 'manage-employee-contracts'
-    //     ],
-    //     title: 'RH',
-    //     icon: 'group',
-    //     subtitles: [
-    //         {
-    //             roles: ['show-employees', 'manage-employees'],
-    //             icon: 'badge',
-    //             name: 'Colaboradores',
-    //             route: 'employees.index'
-    //         },
-    //     ],
-    // },
+    {
+        roles: [
+            'show-credit-analysis'
+        ],
+        title: 'Documentos',
+        icon: 'work',
+        subtitles: [
+            {
+                roles: ['show-credit-analysis'],
+                icon: 'find_in_page',
+                name: 'Análise de Crédito',
+                route: 'documents.credit-analysis.index'
+            },
+        ],
+    },
     {
         roles: [
             'show-clients', 'manage-clients',

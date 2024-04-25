@@ -6,6 +6,7 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ClientsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\CreditAnalysisController;
 use App\Http\Controllers\ClientAccessesControllers;
 use App\Http\Controllers\ContractsClientsController;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
@@ -37,11 +38,8 @@ Route::middleware('auth', 'permission:system access')->group(function () {
         });
     });
 
-
     Route::prefix('clients')->name('clients.')->group(function () {
-
         Route::controller(ClientsController::class)->group(function() {
-
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show client');
             
             Route::middleware('permission:write client')->group(function () {
@@ -50,7 +48,6 @@ Route::middleware('auth', 'permission:system access')->group(function () {
                 Route::delete('{id}', 'destroy')->name('destroy');
                 Route::post('user-store', 'userStore')->name('user.store')->middleware(HandlePrecognitiveRequests::class);
             });
-
         });
 
         Route::controller(ClientAccessesControllers::class)->prefix('accesses')->name('accesses.')->group(function () {
@@ -75,6 +72,14 @@ Route::middleware('auth', 'permission:system access')->group(function () {
             Route::middleware('permission:manage user')->group(function () {
                 Route::put('password/{id}', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
             });
+        });
+    });
+
+    Route::prefix('documents')->name('documents.')->group(function () {
+
+        Route::prefix('credit-analysis')->name('credit-analysis.')->controller(CreditAnalysisController::class)->group(function() {
+            Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show credit analysis');
+            
         });
     });
     

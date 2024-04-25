@@ -1,15 +1,16 @@
 <script setup>
 import { usePage, useForm as inertiaForm } from '@inertiajs/vue3';
 import { useForm } from 'laravel-precognition-vue-inertia';
-import { useConfigStore } from '@/stores/config';
 import { ref } from 'vue';
 
+import { useConfigStore } from '@/stores/config';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
 
 const configStore = useConfigStore();
 
 const form = useForm('post', route('profile.update'), {
     name: usePage().props.auth.user.name,
+    cellphone: usePage().props.auth.user.cellphone,
     file: null,
     _method: 'put'
 });
@@ -19,7 +20,6 @@ const options = [
 ];
 
 const submit = () => {
-console.log(form)
     form.submit({
         preserveScroll: true,
         onError: () => configStore.notify('Campos obrigatórios não preenchidos', 'negative'),
@@ -111,7 +111,17 @@ const rejected = (event) => {
             :error-message="form.errors.name"
             :error="form.invalid('name')"
             hide-bottom-space
-        />
+        /> 
+        <q-input
+            label="Celular" 
+            v-model="form.cellphone"
+            class="full-width q-mb-sm"
+            @blur="form.validate('cellphone')"
+            :error-message="form.errors.cellphone"
+            :error="form.invalid('cellphone')"
+            hide-bottom-space
+            mask="(##) #####-####"
+        />  
         <q-input
             :model-value="$page.props.auth.user.email"
             label="E-mail"

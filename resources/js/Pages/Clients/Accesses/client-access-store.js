@@ -14,28 +14,22 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
         isFullscreen: false,
         modal: false,
         passwordModal: false,
-        visibleColumns: ['name', 'email', 'actions'],
+        visibleColumns: ['name', 'email', 'cellphone', 'actions'],
         columns: [
             { name: 'actions', label: '', align: 'center' },
             { name: 'name', required: false, label: 'Nome', align: 'center', field: row => row.name, format: val => `${val}`, sortable: true },
-            { name: 'email', required: false, label: 'Email', align: 'center', field: row => row.email, format: val => `${val}`, sortable: true }
+            { name: 'email', required: false, label: 'Email', align: 'center', field: row => row.email, format: val => `${val}`, sortable: true },
+            { name: 'cellphone', required: false, label: 'Celular', align: 'center', field: row => row.cellphone, format: val => `${val}`, sortable: true }
         ],
-        states: [],
-        stateOptions: [],
-        cities: [],
-        cityOptions: [],
-        form: {
-            country_id: null,
-            state_id: null,
-            city_id: null
-        }
+        form: {}
     }),
     actions: {
         newForm() {
             this.form = useForm('post', route('clients.accesses.store', this.client.id), {
                 name: null,
                 email: null,
-                password: null
+                password: null,
+                cellphone: null
             });
             this.modal = true;
         },
@@ -43,7 +37,8 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
             this.form = useForm('put', route('clients.accesses.update', {id: data.id, client_id: this.client.id}), {
                 id: data.id,
                 name: data.name,
-                email: data.email
+                email: data.email,
+                cellphone: data.cellphone
             });
             this.modal = true;
         },

@@ -23,9 +23,11 @@ class RolesAndPermissionsSeeder extends Seeder
         Role::firstOrCreate(['name' => 'super-admin']);
         User::find(1)->assignRole('super-admin');
 
+
         // system access
         Permission::firstOrCreate(['name' => 'system access']);
         Role::firstOrCreate(['name' => 'system-access'])->givePermissionTo(['system access']);
+
 
         // users
         Permission::firstOrCreate(['name' => 'show user']);
@@ -35,6 +37,7 @@ class RolesAndPermissionsSeeder extends Seeder
         // show users
         Role::firstOrCreate(['name' => 'show-users'])->givePermissionTo(['show user']);
 
+
         // clients
         Permission::firstOrCreate(['name' => 'show client']);
         Permission::firstOrCreate(['name' => 'write client']);
@@ -43,25 +46,16 @@ class RolesAndPermissionsSeeder extends Seeder
         // show clients
         Role::firstOrCreate(['name' => 'show-clients'])->givePermissionTo(['show client']);
         
-        // documents
-        Permission::firstOrCreate(['name' => 'show documents']);
-        Permission::firstOrCreate(['name' => 'write documents']);
-        Permission::firstOrCreate(['name' => 'upload documents']);
-        // manage documents
-        Role::firstOrCreate(['name' => 'manage-documents'])->givePermissionTo(['show documents', 'write documents', 'write documents', 'upload documents']);
-        // show documents
-        Role::firstOrCreate(['name' => 'show-documents'])->givePermissionTo(['show documents', 'upload documents']);
+        
+        // credit analysis
+        Permission::firstOrCreate(['name' => 'show credit analysis']);
+        Permission::firstOrCreate(['name' => 'write credit analysis']);
+        Permission::firstOrCreate(['name' => 'upload credit analysis']);
+        // manage credit analysis
+        Role::firstOrCreate(['name' => 'manage-credit-analysis'])->givePermissionTo(['show credit analysis', 'write credit analysis', 'upload credit analysis']);
+        // show credit analysis
+        Role::firstOrCreate(['name' => 'show-credit-analysis'])->givePermissionTo(['show credit analysis', 'upload credit analysis']);
 
-
-        // // client contracts
-        // Permission::firstOrCreate(['name' => 'show client contract']);
-        // Permission::firstOrCreate(['name' => 'write client contract']);
-        // // manage client contracts
-        // Role::firstOrCreate(['name' => 'manage-client-contracts'])
-        //     ->givePermissionTo(['show client contract', 'write client contract']);
-        // // show client contracts
-        // Role::firstOrCreate(['name' => 'show-contracts'])
-        //     ->givePermissionTo(['show client contract']);
 
     }
 }

@@ -7,14 +7,12 @@ import ProfileTab from './Partials/ProfileTab.vue';
 import SettingsTab from './Partials/SettingsTab.vue';
 
 const tab = ref('profile');
-const splitterModel = ref(20);
+const splitterModel = ref(22);
 
 </script>
 
 <template>
     <div>
-
-        
         <Head title="Perfil"></Head>
 
         <ApplicationTitle
@@ -27,43 +25,43 @@ const splitterModel = ref(20);
         <q-splitter v-model="splitterModel">
 
             <template v-slot:before>
-            <q-tabs
-                v-model="tab"
-                vertical
-                class="text-primary"
-            >
-                <q-tab
-                    name="profile"
-                    icon="person"
-                    label="Perfil"
-                />
-                <q-tab
-                    name="settings"
-                    icon="settings"
-                    :label="$q.screen.width > 1010 ? 'Configurações' : 'Config.'"
-                />
-            </q-tabs>
+                <q-tabs
+                    v-model="tab"
+                    vertical
+                    class="text-primary"
+                >
+                    <q-tab
+                        name="profile"
+                        icon="person"
+                        label="Perfil"
+                    />
+                    <q-tab
+                        name="settings"
+                        icon="settings"
+                        :label="$q.screen.width > 1100 ? 'Configurações' : 'Config.'"
+                    />
+                </q-tabs>
             </template>
 
             <template v-slot:after>
-            <q-tab-panels
-                v-model="tab"
-                animated
-                swipeable
-                vertical
-                transition-prev="jump-up"
-                transition-next="jump-up"
-            >
+                <q-tab-panels
+                    v-model="tab"
+                    animated
+                    swipeable
+                    vertical
+                    transition-prev="jump-up"
+                    transition-next="jump-up"
+                >
 
-            <q-tab-panel name="profile">
-                <ProfileTab></ProfileTab>
-            </q-tab-panel>
+                <q-tab-panel name="profile">
+                    <ProfileTab></ProfileTab>
+                </q-tab-panel>
 
-            <q-tab-panel name="settings">
-                <SettingsTab></SettingsTab>
-            </q-tab-panel>
-            
-            </q-tab-panels>
+                <q-tab-panel name="settings">
+                    <SettingsTab></SettingsTab>
+                </q-tab-panel>
+                
+                </q-tab-panels>
             </template>
 
         </q-splitter>

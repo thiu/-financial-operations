@@ -26,7 +26,8 @@ const props = defineProps({
         required: true
     },
     breadcrumbs: {
-        type: Array
+        type: Array,
+        required: true
     }
 })
 

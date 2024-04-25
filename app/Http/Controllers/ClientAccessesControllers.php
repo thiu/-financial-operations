@@ -31,8 +31,8 @@ class ClientAccessesControllers extends Controller
                             'id',
                             'name',
                             'email',
-                            'client_id',
-                            'photo'
+                            'cellphone',
+                            'client_id'
                         )
                         ->whereClientId($request->id)
                         ->when($request->sort, function($q) {
@@ -57,7 +57,9 @@ class ClientAccessesControllers extends Controller
     {
         $request->merge(['client_id' => $id]);
         $data = User::create($request->all());
-        $data->syncRoles(['show-checklist', 'system-access']);
+        $data->syncRoles([
+            'show-credit-analysis', 'system-access'
+        ]);
         
         Logger::info(
             "Registro cadastrado com sucesso.",

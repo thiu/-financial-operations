@@ -54,7 +54,17 @@ const isPwd = ref(true);
                             :error-message="store.form.errors.email"
                             :error="store.form.invalid('email')"
                             hide-bottom-space
-                        />        
+                        />         
+                        <q-input
+                            class="q-px-sm col-12"
+                            label="Celular" 
+                            v-model="store.form.cellphone"
+                            @blur="store.form.validate('cellphone')"
+                            :error-message="store.form.errors.cellphone"
+                            :error="store.form.invalid('cellphone')"
+                            hide-bottom-space
+                            mask="(##) #####-####"
+                        />  
                         <q-input
                             v-if="!store.form.id"
                             class="q-px-sm col-12"

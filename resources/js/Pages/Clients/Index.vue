@@ -4,7 +4,6 @@ import { Head, router } from '@inertiajs/vue3';
 import { Link } from '@inertiajs/vue3'
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
-import Breadcrumbs from '@/Components/Breadcrumbs.vue';
 import Form from '@/Pages/Clients/Partials/Form.vue';
 import DialogConfirmation from '@/Components/DialogConfirmation.vue';
 
@@ -26,7 +25,8 @@ const props = defineProps({
         required: true
     },
     breadcrumbs: {
-        type: Array
+        type: Array,
+        required: true
     }
 })
 
