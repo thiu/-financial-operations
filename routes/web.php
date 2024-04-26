@@ -79,6 +79,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
             Route::controller(CreditAnalysisController::class)->middleware('permission:show credit analysis')->group(function() {
                 Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
                 Route::get('{id}', 'client')->name('client');
+                Route::post('upload', 'upload')->name('upload')->middleware(HandlePrecognitiveRequests::class);
             });
         });
     });

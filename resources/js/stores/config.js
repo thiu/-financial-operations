@@ -9,6 +9,7 @@ export const useConfigStore = defineStore('config', {
         leftDrawerOpen: false,
         active: '',
         breadcrumbs: {},
+        loading: false,
     }),
     actions: {
         toggleLeftDrawer () {

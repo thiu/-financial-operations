@@ -1,6 +1,6 @@
 <script setup>
 import { Head  } from '@inertiajs/vue3';
-import { ref, onUpdated, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
 import PersonalDocumentsTab from './Partials/PersonalDocumentsTab.vue';
@@ -16,10 +16,14 @@ const store = useCreditAnalysisStore();
 const splitterModel = ref(25);
 
 const props = defineProps({
-    // canWrite: {
-    //     type: Boolean,
-    //     required: true
-    // },
+    canWrite: {
+        type: Boolean,
+        required: true
+    },
+    client: {
+        type: Object,
+        required: true
+    },
     breadcrumbs: {
         type: Array,
         required: true
@@ -28,6 +32,7 @@ const props = defineProps({
 
 onMounted(() => {
     store.configStore.breadcrumbs = props.breadcrumbs;
+    store.client = props.client;
 });
 
 </script>
@@ -65,7 +70,7 @@ onMounted(() => {
                     <personal-documents-tab></personal-documents-tab>
                 </q-tab-panel>
 
-                <q-tab-panel name="Assalariado e Funcionário Público">
+                <!-- <q-tab-panel name="Assalariado e Funcionário Público">
                     <salaried-and-public-employee-tab></salaried-and-public-employee-tab>
                 </q-tab-panel>
 
@@ -79,7 +84,7 @@ onMounted(() => {
 
                 <q-tab-panel name="Imovel">
                     <property-tab></property-tab>
-                </q-tab-panel>
+                </q-tab-panel> -->
 
             </q-tab-panels>
         </template>

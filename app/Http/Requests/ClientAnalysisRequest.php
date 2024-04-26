@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\File;
+use Illuminate\Foundation\Http\FormRequest;
 
 class ClientAnalysisRequest extends FormRequest
 {
@@ -26,7 +27,24 @@ class ClientAnalysisRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'files' => 'array',
+            'files.0' => [
+                'required',
+                File::types(['pdf'])->min('1kb')->max('20mb'),
+            ]
+        ];
+    }
+
+      /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'files.0.required' => 'Selecione um arquivo',
+            'files.0' => 'Os arquivos devem estar no formato .PDF e a soma não pode ultrapassar 20Mb.',
         ];
     }
 }

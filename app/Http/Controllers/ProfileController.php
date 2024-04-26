@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Services\Logger;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Requests\ProfileUpdateRequest;
 
 class ProfileController extends Controller
 {
@@ -53,13 +54,18 @@ class ProfileController extends Controller
                 $constraint->aspectRatio();
             });
 
-            $teste = Storage::disk('s3')->put($file_path, $image->stream()->__toString());
+            Storage::disk('s3')->put($file_path, $image->stream()->__toString());
             $request->merge(['photo' => $file_name]);
         }
         
         $request->user()->fill($request->all());
 
         $request->user()->save();
+
+        Logger::info(
+            "Dados atualizados!",
+            ['request' => $request->all(), 'data' => $request->user(), 'status' => 201]
+        );
 
         return redirect()->back()->with('message', 'Dados atualizados!');
     }
@@ -76,6 +82,12 @@ class ProfileController extends Controller
             $user->photo = null;
             $user->save();
         }
+        
+        Logger::info(
+            "Foto removida com sucesso.",
+            ['request' => $request->all(), 'data' => $request->user(), 'status' => 201]
+        );
+
         return redirect()->back()->with([
             'message' => 'Foto removida com sucesso.'
         ]);

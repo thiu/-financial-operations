@@ -94,7 +94,7 @@ class User extends Authenticatable
     public function getAvatarAttribute(): String
     {
         return $this->photo
-            ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1))
+            ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1440))
             : '/favicon.png';
     }
 

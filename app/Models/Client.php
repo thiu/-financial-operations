@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
 class Client extends Model
 {
@@ -26,6 +28,15 @@ class Client extends Model
         'telephone',
         'cellphone',
         'city_id'
+    ];
+
+    /**
+     * The appends that should be displayed.
+     *
+     * @var array<string, string>
+     */
+    protected $appends = [
+        'rgs_rnes'
     ];
 
     protected static function booted(): void
@@ -47,6 +58,29 @@ class Client extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
+    }
+
+    /**
+     * Get the rg`s and rne`s for credit analysis of the client.
+     */
+    public function credit_analysis_document(): HasMany
+    {
+        return $this->hasMany(CreditAnalysisDocument::class);
+    }
+
+    /**
+     * S3 for RGs and RNEs Documents
+     */
+    public function getRgsRnesAttribute()
+    {
+        $arr = [];
+        foreach($this->credit_analysis_document->where('category', 'rg_rne') as $file) {
+            array_push(
+                $arr,
+                Storage::disk('s3')->temporaryUrl("{$this->id}/documents/credit-analysis/rg_rne/{$file->file}", now()->addMinutes(1440))
+            );
+        }
+        return $arr;
     }
     
 }
