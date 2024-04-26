@@ -89,7 +89,7 @@ const destroy = (props) => store.delete(props);
             <template v-slot:top v-if="canWrite">
                 <div class="col text-right flex content-center justify-end">
                     <q-btn label="Novo" color="primary" dense @click="store.newForm()" />
-                    <q-btn label="Anexar" color="primary" dense class="q-ml-sm" @click="store.attachUser()" />
+                    <q-btn label="Vincular" color="primary" dense class="q-ml-sm" @click="store.attachUser()" />
                 </div>
             </template>
         </ApplicationTitle>
@@ -174,6 +174,17 @@ const destroy = (props) => store.delete(props);
                                 Atualizar senha
                             </q-tooltip>
                         </q-btn>
+
+                        <DialogConfirmation
+                            class="q-mr-sm"
+                            dense
+                            outline
+                            icon="link_off"
+                            title="Desvincular usuário?"
+                            @confirmCallBack="store.detach(props.row)"
+                            color="accent"
+                            tooltip="Desvincular"
+                        ></DialogConfirmation>
 
                         <DialogConfirmation
                             dense

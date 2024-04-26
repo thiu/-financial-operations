@@ -24,7 +24,7 @@ const text = ref('');
             
             <q-card-section class="row items-center q-pb-none">
                 <div class="text-h6">
-                    Anexar Usuário
+                    Vincular Usuário
                 </div>
                 <q-space />
                 <q-btn icon="close" flat round dense v-close-popup />
@@ -43,6 +43,7 @@ const text = ref('');
                         />
 
                         <q-select
+                            :disable="!store.search"
                             clearable
                             hide-selected
                             input-debounce="0"

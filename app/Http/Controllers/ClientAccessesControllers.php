@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AttachUserClientRequest;
+use App\Http\Requests\UserPasswordRequest;
 use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -57,11 +58,11 @@ class ClientAccessesControllers extends Controller
      */
     public function store(UserRequest $request, int $id): RedirectResponse
     {
-        $request->merge(['client_id' => $id]);
         $data = User::create($request->all());
-        $data->syncRoles([
+        $data->assignRole([
             'show-credit-analysis', 'system-access'
         ]);
+        $data->clients()->syncWithoutDetaching($id);
         
         Logger::info(
             "Registro cadastrado com sucesso.",
@@ -124,6 +125,9 @@ class ClientAccessesControllers extends Controller
     {
         $data = User::find($request->user_id);
         $data->clients()->syncWithoutDetaching($id);
+        $data->assignRole([
+            'show-credit-analysis'
+        ]);
         Logger::info(
             "Usuário anexado com sucesso.",
             [
@@ -132,7 +136,48 @@ class ClientAccessesControllers extends Controller
                 'status' => 201
             ]
         );
-        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Registro cadastrado com sucesso.");
+        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Usuário anexado com sucesso.");
+    }
+
+     /**
+     * Detach existing user for client
+     */
+    public function detach(AttachUserClientRequest $request, int $id): RedirectResponse
+    {
+        $data = User::find($request->user_id);
+        $data->clients()->detach($id);
+        Logger::info(
+            "Usuário desvinculado com sucesso.",
+            [
+                'request' => $request->all(),
+                'data' => $data,
+                'status' => 201
+            ]
+        );
+        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Usuário desvinculado com sucesso.");
+    }
+
+    /**
+     * Update user password for the client
+     */
+    public function password(UserPasswordRequest $request, int $id): JsonResponse
+    {
+        $data = User::find($id);
+        $data->update($request->all());
+
+        Logger::info(
+            "Senha redefinada com sucesso para {$id}.",
+            [
+                'request' => $request->all(),
+                'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
+                'status' => 201
+            ]
+        );
+
+        return response()->json([
+            "message" =>  "Senha redefinada com sucesso para {$id}.",
+            "data" => $data
+        ]);
     }
     
 }

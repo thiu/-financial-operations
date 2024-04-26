@@ -37,7 +37,6 @@ class UsersController extends Controller
                 'email',
                 'cellphone'
             )
-            ->whereNull('client_id')
             ->with(['roles' => fn ($q) => $q->select('name')->where('name', '!=', 'system-access')])
             ->when($request->sort, function ($q) {
                 $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1

@@ -50,16 +50,20 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
                 user_id: null
             });
             this.modalAttach = true;
+            this.search = null;
         },
-        searchUser(value) {
-            axios.get(route('get.usersbyname', {search: value})).then(res => {
-                console.log(res)
-                this.searchedUsers = res.data            
-            }).catch(e => {
-                if(e.response.status == 403) {
-                    this.configStore.notify('Ação não autorizada', 'negative');
-                }
-            })
+        searchUser(str) {
+            if(str === null || str.match(/^ *$/) !== null) {
+                this.configStore.notify('Digite uma pesquisa para procurar os usuários', 'negative');
+            } else {
+                axios.get(route('get.usersbyname', {search: str})).then(res => {
+                    this.searchedUsers = res.data            
+                }).catch(e => {
+                    if(e.response.status == 403) {
+                        this.configStore.notify('Ação não autorizada', 'negative');
+                    }
+                })
+            }
         },
         passwordForm(data) {
             this.form = useForm('put', route('clients.accesses.password', data.id), {
@@ -67,6 +71,18 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
                 password: null
             })
             this.passwordModal = true;
+        },
+        password() {
+            axios.put(route('clients.accesses.password', this.form.id), this.form).then(res => {
+                this.configStore.notify(res.data.message, 'positive');
+                this.passwordModal = false;                
+            }).catch(e => {
+                if(e.response.status == 422) {
+                    this.configStore.notifyErrors(e.response.data.errors);
+                } else {
+                    this.configStore.notify(e.response.data.message);
+                }
+            })
         },
         store() {
             this.form.submit({
@@ -96,6 +112,18 @@ export const useClientAccessStore = defineStore('clientAccessStore', {
         },
         delete(props) {
             axios.delete(route('clients.accesses.destroy', props.id)).then(res => {
+                this.configStore.notify(res.data.message, 'positive');
+                let i = this.data.findIndex(v => v.id == props.id);
+                this.data.splice(i, 1);
+                this.modal = false;                
+            }).catch(e => {
+                if(e.response.status == 403) {
+                    this.configStore.notify('Ação não autorizada', 'negative');
+                }
+            })
+        },
+        detach(props) {
+            axios.post(route('clients.accesses.detach', this.client.id), {user_id: props.id}).then(res => {
                 this.configStore.notify(res.data.message, 'positive');
                 let i = this.data.findIndex(v => v.id == props.id);
                 this.data.splice(i, 1);

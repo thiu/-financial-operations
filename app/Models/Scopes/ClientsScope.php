@@ -14,8 +14,8 @@ class ClientsScope implements Scope
      */
     public function apply(Builder $builder, Model $model): void
     {
-        $builder->when(Auth::user()->client_id, function($query) {
-            $query->where('id', Auth::user()->client_id);
-        });
+        // $builder->when(Auth::user()->client_id, function($query) {
+        //     $query->where('id', Auth::user()->client_id);
+        // });
     }
 }

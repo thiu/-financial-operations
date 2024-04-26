@@ -13,7 +13,7 @@ defineProps({
 
 <template>
     <q-breadcrumbs
-        :active-color="!$q.dark.isActive ? 'secondary' : 'white'"
+        :active-color="!$q.dark.isActive ? 'black' : 'white'"
         class="text-primary"
     >
         <template v-for="(breadcrumb, i) in links">
@@ -21,12 +21,12 @@ defineProps({
                 v-if="i > 0"
                 size="1.2em"
                 name="arrow_forward"
-                :color="!$q.dark.isActive ? 'secondary' : 'white'"
+                :color="!$q.dark.isActive ? 'black' : 'white'"
             />
             <template v-if="i < links.length - 1">
                 <Link
                     :href="breadcrumb.link ? route(breadcrumb.link) : '#'"
-                    :class="!$q.dark.isActive ? 'text-secondary' : 'text-white'"
+                    :class="!$q.dark.isActive ? 'text-black' : 'text-white'"
                     style="font-size:1.2em;"
                 >
                     <q-breadcrumbs-el
