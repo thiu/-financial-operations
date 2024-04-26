@@ -1,18 +1,14 @@
 <script setup>
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, Link } from '@inertiajs/vue3';
 import { ref, onUpdated, onMounted } from 'vue';
 
 import ApplicationTitle from '@/Components/ApplicationTitle.vue';
 
-import { useCreditAnalysisStore } from './credit-analysis-store';
+import { useCreditAnalysisStore } from '@/Pages/Documents/CreditAnalysis/credit-analysis-store';
 
 const store = useCreditAnalysisStore();
 
 const props = defineProps({
-    // canWrite: {
-    //     type: Boolean,
-    //     required: true
-    // },
     clients: {
         type: Object,
         required: true
@@ -80,71 +76,49 @@ const onRequest = (props) => {
 
         <q-card>
             <q-table
-                flat
-                bordered
-                :class="{ 'my-sticky-header-table' : !store.isFullscreen }"
+                class="q-px-sm"
                 :rows="store.data"
                 :rows-per-page-options="[20, 35, 50]"
                 :columns="store.columns"
                 row-key="id"
-                :visible-columns="store.visibleColumns"
                 :filter="store.filter"  
                 title="Clientes"
                 :loading="store.loading"
                 @request="onRequest"
                 v-model:pagination="pagination"
                 v-model:fullscreen="store.isFullscreen"
+                grid
             >
-                <template v-slot:top>
-                    <q-select
-                        v-model="store.visibleColumns"
-                        multiple
-                        outlined
-                        dense
-                        options-dense
-                        :display-value="$q.lang.table.columns"
-                        emit-value
-                        map-options
-                        :options="store.columns.filter(f => f.name != 'actions')"
-                        option-value="name"
-                        options-cover
-                        style="min-width: 150px"
-                    />
+                <template v-slot:top-right>
 
-                    <q-space />
-                    
                     <q-input  dense debounce="300" v-model="store.filter" placeholder="Pesquisar">
                         <template v-slot:append>
                             <q-icon name="search" />
                         </template>
                     </q-input>
-
-                    <q-btn
-                        flat
-                        round
-                        dense
-                        :icon="store.isFullscreen ? 'fullscreen_exit' : 'fullscreen'"
-                        @click="store.isFullscreen = !store.isFullscreen"
-                        class="q-ml-md"
-                    />
                 </template>
-                
-                <template v-slot:body-cell-actions="props">
-                    <q-td :props="props">
-                        <q-btn 
-                            square
-                            color="primary"
-                            outline
-                            dense
-                            icon="backup"
-                            class="q-mr-sm"
-                        >
-                            <q-tooltip class="bg-primary text-body2">
-                                Upload
-                            </q-tooltip>
-                        </q-btn>
 
-                    </q-td>
+                <template v-slot:item="props">
+                    <div class="q-pa-xs col-xs-12 col-sm-6 col-md-4 col-lg-3 grid-style-transition">
+                        <q-card bordered flat :class="props.selected ? ($q.dark.isActive ? 'bg-grey-9' : 'bg-grey-2') : ''">
+                            <q-card-section class="q-pa-none">
+                                <Link :href="route('documents.credit-analysis.client', props.row.id)">
+                                    <q-item
+                                        v-ripple
+                                        clickable
+                                    >
+                                        <q-item-section avatar>
+                                            <q-icon name="business" color="primary" />
+                                        </q-item-section>
+
+                                        <q-item-section class="flex justify-start">
+                                            {{ props.row.name }}
+                                        </q-item-section>
+                                    </q-item>
+                                </Link>
+                            </q-card-section>
+                        </q-card>
+                    </div>
                 </template>
 
             </q-table>
@@ -154,25 +128,4 @@ const onRequest = (props) => {
 </template>
 
 <style lang="sass">
-
-.q-dark .my-sticky-header-table thead tr:first-child 
-    background-color:  $dark
-
-.my-sticky-header-table
-  max-height: 77vh
-
-  thead tr:first-child 
-    background-color: #fff
-
-  thead tr th
-    position: sticky
-    z-index: 1
-  thead tr:first-child th
-    top: 0
-
-  &.q-table--loading thead tr:last-child th
-    top: 48px
-
-  tbody
-    scroll-margin-top: 48px
 </style>

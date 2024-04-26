@@ -7,10 +7,8 @@ export const useCreditAnalysisStore = defineStore('creditAnalysisStore', {
         configStore: useConfigStore(),
         selected: 'Documentação Pessoal',
         clients: [],
-        visibleColumns: ['name', 'actions'],
         columns: [
-            { name: 'name', required: false, label: 'Nome', align: 'center', field: row => row.name, format: val => `${val}`, sortable: true },
-            { name: 'actions', label: '', align: 'center' },
+            { name: 'name', required: false, label: 'Nome', align: 'center', field: row => row.name, format: val => `${val}`, sortable: true }
         ],
         menus: [
             {

@@ -8,7 +8,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CreditAnalysisController;
 use App\Http\Controllers\ClientAccessesControllers;
-use App\Http\Controllers\ContractsClientsController;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 
 /*
@@ -65,12 +64,10 @@ Route::middleware('auth', 'permission:system access')->group(function () {
     Route::prefix('users')->name('users.')->group(function () {
         Route::controller(UsersController::class)->group(function() {
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show user');
-            Route::middleware('role:super-admin')->group(function () {
+            Route::middleware('permission:manage user')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
                 Route::delete('{id}', 'destroy')->name('destroy');
-            });
-            Route::middleware('permission:manage user')->group(function () {
                 Route::put('password/{id}', 'password')->name('password')->middleware(HandlePrecognitiveRequests::class);
             });
         });
@@ -78,27 +75,13 @@ Route::middleware('auth', 'permission:system access')->group(function () {
 
     Route::prefix('documents')->name('documents.')->group(function () {
 
-        Route::prefix('credit-analysis')->name('credit-analysis.')->controller(CreditAnalysisController::class)->group(function() {
-            Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show credit analysis');
-            
+        Route::prefix('credit-analysis')->name('credit-analysis.')->group(function() {
+            Route::controller(CreditAnalysisController::class)->middleware('permission:show credit analysis')->group(function() {
+                Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
+                Route::get('{id}', 'client')->name('client');
+            });
         });
     });
-    
-    // Route::prefix('contracts')->name('contracts.')->group(function () {
-
-    //     Route::controller(ContractsClientsController::class)->prefix('clients')->name('clients.')->group(function() {
-            
-    //         Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show client contract');
-
-    //         Route::middleware('permission:write client contract')->group(function () {
-    //             Route::post('upload', 'upload')->name('upload')->middleware(HandlePrecognitiveRequests::class);
-    //             Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
-    //             Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
-    //             Route::delete('{id}', 'destroy')->name('destroy');
-    //         });
-
-    //     });
-    // });
 
     Route::prefix('get')->name('get.')->group(function () {
         Route::controller(GetController::class)->group(function () {

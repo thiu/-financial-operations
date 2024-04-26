@@ -1,7 +1,5 @@
 <script setup>
 import { useClientAccessStore } from '@/Pages/Clients/Accesses/client-access-store';
-import { ref } from 'vue';
-
 const store = useClientAccessStore();
 
 defineProps({})
@@ -11,9 +9,6 @@ const submit = () => {
         store.store();
     }
 }
-
-const loading = ref(false);
-const text = ref('');
 
 </script>
 

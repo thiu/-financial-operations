@@ -211,7 +211,7 @@ const destroy = (props) => store.delete(props);
     </div>
 </template>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 .q-dark .my-sticky-header-table thead tr:first-child 
     background-color:  $dark

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
 
 class ClientAnalysisRequest extends FormRequest
 {
@@ -11,6 +12,9 @@ class ClientAnalysisRequest extends FormRequest
      */
     public function authorize(Request $request): bool
     {
+        if($request->user()->hasRole('super-admin') || in_array($request->id, $request->user()->clients->pluck('id')->toArray())) {
+            return true;
+        }
         return false;
     }
 

@@ -9,7 +9,7 @@ import BusinessmanTab from './Partials/BusinessmanTab.vue';
 import RentalIncomeTab from './Partials/RentalIncomeTab.vue';
 import PropertyTab from './Partials/PropertyTab.vue';
 
-import { useCreditAnalysisStore } from './credit-analysis-store';
+import { useCreditAnalysisStore } from '@/Pages/Documents/CreditAnalysis/credit-analysis-store';
 
 const store = useCreditAnalysisStore();
 
