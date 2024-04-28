@@ -30,15 +30,6 @@ class Client extends Model
         'city_id'
     ];
 
-    /**
-     * The appends that should be displayed.
-     *
-     * @var array<string, string>
-     */
-    protected $appends = [
-        'rgs_rnes'
-    ];
-
     protected static function booted(): void
     {
         static::addGlobalScope(new ClientsScope);
@@ -71,14 +62,47 @@ class Client extends Model
     /**
      * S3 for RGs and RNEs Documents
      */
-    public function getRgsRnesAttribute()
+    public function getRgRneAttribute()
     {
         $arr = [];
         foreach($this->credit_analysis_document->where('category', 'rg_rne') as $file) {
-            array_push(
-                $arr,
-                Storage::disk('s3')->temporaryUrl("{$this->id}/documents/credit-analysis/rg_rne/{$file->file}", now()->addMinutes(1440))
-            );
+            array_push($arr, [
+                'id' => $file->id, 
+                'url' => Storage::disk('s3')
+                            ->temporaryUrl("{$this->id}/documents/credit-analysis/rg_rne/{$file->file}", now()->addMinutes(1440))
+            ]);
+        }
+        return $arr;
+    }
+
+     /**
+     * S3 for Residential Proof
+     */
+    public function getResidentialProofAttribute()
+    {
+        $arr = [];
+        foreach($this->credit_analysis_document->where('category', 'residential_proof') as $file) {
+            array_push($arr, [
+                'id' => $file->id, 
+                'url' => Storage::disk('s3')
+                            ->temporaryUrl("{$this->id}/documents/credit-analysis/residential_proof/{$file->file}", now()->addMinutes(1440))
+            ]);
+        }
+        return $arr;
+    }
+
+     /**
+     * S3 for Residential Proof
+     */
+    public function getCivilStatusAttribute()
+    {
+        $arr = [];
+        foreach($this->credit_analysis_document->where('category', 'civil_status') as $file) {
+            array_push($arr, [
+                'id' => $file->id, 
+                'url' => Storage::disk('s3')
+                            ->temporaryUrl("{$this->id}/documents/credit-analysis/civil_status/{$file->file}", now()->addMinutes(1440))
+            ]);
         }
         return $arr;
     }

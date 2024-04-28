@@ -80,6 +80,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
                 Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
                 Route::get('{id}', 'client')->name('client');
                 Route::post('upload', 'upload')->name('upload')->middleware(HandlePrecognitiveRequests::class);
+                Route::post('{id}/destroy', 'destroy')->name('destroy');
             });
         });
     });

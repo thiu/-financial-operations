@@ -52,7 +52,11 @@ class CreditAnalysisController extends Controller
      */
     public function client(CreditAnalysisIndexRequest $request): Response
     {
-        $client = Client::find($request->id);
+        $client = Client::find($request->id)->append([
+            'rg_rne',
+            'residential_proof',
+            'civil_status'
+        ]);
 
         return Inertia::render('Documents/CreditAnalysis/Client/Index', [
             'canWrite' => $request->user()->can('write credit analysis'),
@@ -95,9 +99,28 @@ class CreditAnalysisController extends Controller
             );
             
             return redirect()->back()->with([
-                'message', 'Upload realizado!',
-                'data' => $data
+                "message" => 'Upload realizado!'
             ]);
         }
+    }
+
+    /**
+     * Delete file.
+     */
+    public function destroy(int $id): RedirectResponse
+    {
+        $data = CreditAnalysisDocument::findOrFail($id);
+
+        Storage::disk('s3')->delete("{$data->client_id}/documents/credit-analysis/{$data->category}/{$data->file}");
+        $data->delete();
+
+        Logger::info(
+            "Arquivo deletado!",
+            ['request' => $id, 'data' => $data, 'status' => 201]
+        );
+            
+        return redirect()->back()->with([
+            "message" => "Arquivo {$id} deletado!"
+        ]);
     }
 }
