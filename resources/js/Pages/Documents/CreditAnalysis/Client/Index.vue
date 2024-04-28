@@ -70,7 +70,7 @@ onMounted(() => {
                     <personal-documents-tab></personal-documents-tab>
                 </q-tab-panel>
 
-                <!-- <q-tab-panel name="Assalariado e Funcionário Público">
+               <q-tab-panel name="Assalariado e Funcionário Público">
                     <salaried-and-public-employee-tab></salaried-and-public-employee-tab>
                 </q-tab-panel>
 
@@ -84,8 +84,7 @@ onMounted(() => {
 
                 <q-tab-panel name="Imovel">
                     <property-tab></property-tab>
-                </q-tab-panel> -->
-
+                </q-tab-panel>
             </q-tab-panels>
         </template>
 
@@ -129,14 +128,12 @@ onMounted(() => {
                     <q-tab-panel name="Renda de Aluguel">
                         <rental-income-tab></rental-income-tab>
                     </q-tab-panel>
-                    
+
                     <q-tab-panel name="Imovel">
                         <property-tab></property-tab>
-                    </q-tab-panel>
-
+                    </q-tab-panel>                 
                 </q-tab-panels>
             </template>
         </q-splitter>
-
     </div>
 </template>

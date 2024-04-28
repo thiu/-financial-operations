@@ -30,7 +30,7 @@ class ClientAnalysisRequest extends FormRequest
             'files' => 'array',
             'files.0' => [
                 'required',
-                File::types(['pdf'])->min('1kb')->max('20mb'),
+                File::types(['pdf', 'png', 'jpeg', 'jpg'])->min('1kb')->max('20mb'),
             ]
         ];
     }
@@ -44,7 +44,7 @@ class ClientAnalysisRequest extends FormRequest
     {
         return [
             'files.0.required' => 'Selecione um arquivo',
-            'files.0' => 'Os arquivos devem estar no formato .PDF e a soma não pode ultrapassar 20Mb.',
+            'files.0' => 'Os arquivos devem estar no formato .PDF ou Imagem e a soma não pode ultrapassar 20Mb.',
         ];
     }
 }

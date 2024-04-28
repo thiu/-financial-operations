@@ -52,59 +52,10 @@ class Client extends Model
     }
 
     /**
-     * Get the rg`s and rne`s for credit analysis of the client.
+     * Get the credit analysis documents of the client.
      */
-    public function credit_analysis_document(): HasMany
+    public function credit_analysis_documents(): HasMany
     {
         return $this->hasMany(CreditAnalysisDocument::class);
     }
-
-    /**
-     * S3 for RGs and RNEs Documents
-     */
-    public function getRgRneAttribute()
-    {
-        $arr = [];
-        foreach($this->credit_analysis_document->where('category', 'rg_rne') as $file) {
-            array_push($arr, [
-                'id' => $file->id, 
-                'url' => Storage::disk('s3')
-                            ->temporaryUrl("{$this->id}/documents/credit-analysis/rg_rne/{$file->file}", now()->addMinutes(1440))
-            ]);
-        }
-        return $arr;
-    }
-
-     /**
-     * S3 for Residential Proof
-     */
-    public function getResidentialProofAttribute()
-    {
-        $arr = [];
-        foreach($this->credit_analysis_document->where('category', 'residential_proof') as $file) {
-            array_push($arr, [
-                'id' => $file->id, 
-                'url' => Storage::disk('s3')
-                            ->temporaryUrl("{$this->id}/documents/credit-analysis/residential_proof/{$file->file}", now()->addMinutes(1440))
-            ]);
-        }
-        return $arr;
-    }
-
-     /**
-     * S3 for Residential Proof
-     */
-    public function getCivilStatusAttribute()
-    {
-        $arr = [];
-        foreach($this->credit_analysis_document->where('category', 'civil_status') as $file) {
-            array_push($arr, [
-                'id' => $file->id, 
-                'url' => Storage::disk('s3')
-                            ->temporaryUrl("{$this->id}/documents/credit-analysis/civil_status/{$file->file}", now()->addMinutes(1440))
-            ]);
-        }
-        return $arr;
-    }
-    
 }

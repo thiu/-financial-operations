@@ -52,11 +52,7 @@ class CreditAnalysisController extends Controller
      */
     public function client(CreditAnalysisIndexRequest $request): Response
     {
-        $client = Client::find($request->id)->append([
-            'rg_rne',
-            'residential_proof',
-            'civil_status'
-        ]);
+        $client = Client::with('credit_analysis_documents')->find($request->id);
 
         return Inertia::render('Documents/CreditAnalysis/Client/Index', [
             'canWrite' => $request->user()->can('write credit analysis'),
@@ -73,35 +69,27 @@ class CreditAnalysisController extends Controller
      * Upload file.
      */
     public function upload(ClientAnalysisRequest $request): RedirectResponse
-    {
-        if ($request->hasFile('files')) {
+    {        
+        foreach($request->file('files') as $key => $file) {
+            $file_name = time() . $key . '.' .$file->extension();
+            $file_path = "{$request->client_id}/documents/credit-analysis/{$request->category}/{$file_name}";
             
-            foreach($request->file('files') as $key => $file) {
-                $file_name = $request->category . '-' . time() . '-' . $key . '.' .$file->extension();
-                $file_path = "{$request->client_id}/documents/credit-analysis/{$request->category}/{$file_name}";
-                
-                try {
-                    Storage::disk('s3')->put($file_path, file_get_contents($file));
-                } catch (Exception $e) {
-                    dd($e);
-                }
-                
-                $data = CreditAnalysisDocument::create([
-                    'client_id' => $request->client_id,
-                    'file' => $file_name,
-                    'category' => $request->category
-                ]);
-            }
-
-            Logger::info(
-                "Upload realizado!",
-                ['request' => $request->all(), 'data' => $data, 'status' => 201]
-            );
+            Storage::disk('s3')->put($file_path, file_get_contents($file));
             
-            return redirect()->back()->with([
-                "message" => 'Upload realizado!'
+            CreditAnalysisDocument::create([
+                'client_id' => $request->client_id,
+                'file' => $file_name,
+                'category' => $request->category
             ]);
         }
+        Logger::info(
+            "Upload realizado!",
+            ['request' => $request->all(), 'status' => 201]
+        );
+        
+        return redirect()->back()->with([
+            "message" => 'Upload realizado!'
+        ]);
     }
 
     /**
@@ -110,7 +98,6 @@ class CreditAnalysisController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         $data = CreditAnalysisDocument::findOrFail($id);
-
         Storage::disk('s3')->delete("{$data->client_id}/documents/credit-analysis/{$data->category}/{$data->file}");
         $data->delete();
 
