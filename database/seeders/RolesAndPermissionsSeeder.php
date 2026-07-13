@@ -3,12 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
-
 
 class RolesAndPermissionsSeeder extends Seeder
 {
@@ -23,11 +21,9 @@ class RolesAndPermissionsSeeder extends Seeder
         Role::firstOrCreate(['name' => 'super-admin']);
         User::find(1)->assignRole('super-admin');
 
-
         // system access
         Permission::firstOrCreate(['name' => 'system access']);
         Role::firstOrCreate(['name' => 'system-access'])->givePermissionTo(['system access']);
-
 
         // users
         Permission::firstOrCreate(['name' => 'show user']);
@@ -37,7 +33,6 @@ class RolesAndPermissionsSeeder extends Seeder
         // show users
         Role::firstOrCreate(['name' => 'show-users'])->givePermissionTo(['show user']);
 
-
         // clients
         Permission::firstOrCreate(['name' => 'show client']);
         Permission::firstOrCreate(['name' => 'write client']);
@@ -45,8 +40,7 @@ class RolesAndPermissionsSeeder extends Seeder
         Role::firstOrCreate(['name' => 'manage-clients'])->givePermissionTo(['show client', 'write client']);
         // show clients
         Role::firstOrCreate(['name' => 'show-clients'])->givePermissionTo(['show client']);
-        
-        
+
         // credit analysis
         Permission::firstOrCreate(['name' => 'show credit analysis']);
         Permission::firstOrCreate(['name' => 'write credit analysis']);
@@ -55,7 +49,6 @@ class RolesAndPermissionsSeeder extends Seeder
         Role::firstOrCreate(['name' => 'manage-credit-analysis'])->givePermissionTo(['show credit analysis', 'write credit analysis', 'upload credit analysis']);
         // show credit analysis
         Role::firstOrCreate(['name' => 'show-credit-analysis'])->givePermissionTo(['show credit analysis', 'upload credit analysis']);
-
 
     }
 }

@@ -7,7 +7,7 @@ use Illuminate\Validation\Rules\Password;
 
 class PasswordRequest extends FormRequest
 {
-     /**
+    /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
@@ -25,7 +25,7 @@ class PasswordRequest extends FormRequest
         return [
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],
-        ]; 
+        ];
     }
 
     /**
@@ -38,7 +38,7 @@ class PasswordRequest extends FormRequest
         return [
             'current_password' => 'senha atual',
             'password' => 'nova senha',
-            'password_confirmation' => 'confirmar senha'
+            'password_confirmation' => 'confirmar senha',
         ];
     }
 }

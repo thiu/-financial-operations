@@ -24,7 +24,7 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'file' => ['nullable', File::image()->max(2048)]
+            'file' => ['nullable', File::image()->max(2048)],
         ];
     }
 
@@ -37,7 +37,7 @@ class ProfileUpdateRequest extends FormRequest
     {
         return [
             'name' => 'nome',
-            'file' => 'foto de perfil'
+            'file' => 'foto de perfil',
         ];
     }
 }

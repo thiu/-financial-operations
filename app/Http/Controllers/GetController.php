@@ -33,8 +33,7 @@ class GetController extends Controller
     {
         return User::whereAny([
             'name',
-            'email'
+            'email',
         ], 'LIKE', $request->search.'%')->get();
     }
-
 }

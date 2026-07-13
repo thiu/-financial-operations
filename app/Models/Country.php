@@ -17,10 +17,10 @@ class Country extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'name'
+        'name',
     ];
 
-     /**
+    /**
      * Get the states associated with the country.
      */
     public function state(): HasMany

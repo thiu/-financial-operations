@@ -20,7 +20,7 @@ class StateFactory extends Factory
         return [
             'name' => fake()->state,
             'abbreviation' => fake()->stateAbbr,
-            'country_id' => Country::factory()
+            'country_id' => Country::factory(),
         ];
     }
 }

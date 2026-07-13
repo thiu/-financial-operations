@@ -2,9 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,10 +27,10 @@ class AppServiceProvider extends ServiceProvider
 
             return $this->app->isProduction()
                         ? $rule->letters()
-                                ->mixedCase()
-                                ->numbers()
-                                ->symbols()
-                                ->uncompromised()
+                            ->mixedCase()
+                            ->numbers()
+                            ->symbols()
+                            ->uncompromised()
                         : $rule;
         });
 

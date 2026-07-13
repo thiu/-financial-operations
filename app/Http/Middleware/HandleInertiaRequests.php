@@ -18,7 +18,7 @@ class HandleInertiaRequests extends Middleware
     /**
      * Determine the current asset version.
      */
-    public function version(Request $request): string|null
+    public function version(Request $request): ?string
     {
         return parent::version($request);
     }
@@ -33,7 +33,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user()
+                'user' => $request->user(),
             ],
             'ziggy' => fn () => [
                 ...(new Ziggy)->toArray(),
@@ -41,7 +41,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
-                'data' => fn () => $request->session()->get('data')
+                'data' => fn () => $request->session()->get('data'),
             ],
         ];
     }

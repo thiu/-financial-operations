@@ -30,15 +30,15 @@ class CompanyRequest extends FormRequest
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('clients')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null))
+                Rule::unique('clients')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null)),
             ],
             'fantasy_name' => ['required', 'string', 'max:190'],
             'address' => ['required', 'string', 'max:190'],
-            'city_id' => ['required', 'int']
+            'city_id' => ['required', 'int'],
         ];
     }
 
-     /**
+    /**
      * Get the error messages for the defined validation rules.
      *
      * @return array<string, string>
@@ -46,7 +46,7 @@ class CompanyRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'cnpj.unique' => 'Este CNPJ já esta em uso.'
+            'cnpj.unique' => 'Este CNPJ já esta em uso.',
         ];
     }
 

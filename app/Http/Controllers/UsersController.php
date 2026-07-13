@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Http\Requests\UserPasswordRequest;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
@@ -28,8 +27,8 @@ class UsersController extends Controller
                 return Role::where('name', '!=', 'system-access')->pluck('name');
             }),
             'breadcrumbs' => [
-                ['label' => '', 'link' => "profile.index", 'icon' => 'home'],
-                ['label' => 'Usuários', 'link' => '', 'icon' => 'manage_accounts']
+                ['label' => '', 'link' => 'profile.index', 'icon' => 'home'],
+                ['label' => 'Usuários', 'link' => '', 'icon' => 'manage_accounts'],
             ],
             'users' => User::select(
                 'id',
@@ -37,15 +36,15 @@ class UsersController extends Controller
                 'email',
                 'cellphone'
             )
-            ->with(['roles' => fn ($q) => $q->select('name')->where('name', '!=', 'system-access')])
-            ->when($request->sort, function ($q) {
-                $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
-                    ? 'desc' 
-                    : 'asc');
-            })
-            ->when(!$request->sort, fn ($q) => $q->orderBy('id', 'desc'))
-            ->when($request->search, fn ($q) => $q->where('name', 'like', request('search').'%'))
-            ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20)
+                ->with(['roles' => fn ($q) => $q->select('name')->where('name', '!=', 'system-access')])
+                ->when($request->sort, function ($q) {
+                    $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
+                        ? 'desc'
+                        : 'asc');
+                })
+                ->when(! $request->sort, fn ($q) => $q->orderBy('id', 'desc'))
+                ->when($request->search, fn ($q) => $q->where('name', 'like', request('search').'%'))
+                ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20),
         ]);
     }
 
@@ -60,17 +59,17 @@ class UsersController extends Controller
             ? $data->syncRoles(['super-admin'])
             : $data->syncRoles([$request->show_roles, $request->manage_roles]);
         $data->assignRole('system-access');
-        
+
         Logger::info(
-            "Registro cadastrado com sucesso.",
+            'Registro cadastrado com sucesso.',
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
-        
-        return redirect()->route('users.index')->with("message", "Registro cadastrado com sucesso.");
+
+        return redirect()->route('users.index')->with('message', 'Registro cadastrado com sucesso.');
     }
 
     /**
@@ -80,7 +79,7 @@ class UsersController extends Controller
     {
         $data = User::findOrFail($id);
         $data->update($request->all());
-        
+
         $request->admin
             ? $data->syncRoles(['super-admin'])
             : $data->syncRoles([$request->show_roles, $request->manage_roles]);
@@ -91,13 +90,13 @@ class UsersController extends Controller
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
 
         return response()->json([
-            "message" => "Registro {$id} atualizado com sucesso.",
-            "data" => $data
+            'message' => "Registro {$id} atualizado com sucesso.",
+            'data' => $data,
         ]);
     }
 
@@ -114,13 +113,13 @@ class UsersController extends Controller
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
 
         return response()->json([
-            "message" =>  "Senha redefinada com sucesso para {$id}.",
-            "data" => $data
+            'message' => "Senha redefinada com sucesso para {$id}.",
+            'data' => $data,
         ]);
     }
 
@@ -139,7 +138,7 @@ class UsersController extends Controller
         );
 
         return response()->json([
-            "message" => "Registro {$id} deletado sucesso."
+            'message' => "Registro {$id} deletado sucesso.",
         ]);
     }
 }

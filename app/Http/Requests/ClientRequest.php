@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
@@ -31,7 +30,7 @@ class ClientRequest extends FormRequest
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('clients')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null))
+                Rule::unique('clients')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null)),
             ],
             'contact' => ['required', 'string', 'max:190'],
             'email' => ['required', 'email'],
@@ -39,11 +38,11 @@ class ClientRequest extends FormRequest
             'cellphone' => ['required'],
             'country_id' => ['required', 'int'],
             'state_id' => ['required', 'int'],
-            'city_id' => ['required', 'int']
+            'city_id' => ['required', 'int'],
         ];
     }
 
-     /**
+    /**
      * Get the error messages for the defined validation rules.
      *
      * @return array<string, string>
@@ -51,7 +50,7 @@ class ClientRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'cnpj.unique' => 'Este CNPJ já esta em uso.'
+            'cnpj.unique' => 'Este CNPJ já esta em uso.',
         ];
     }
 

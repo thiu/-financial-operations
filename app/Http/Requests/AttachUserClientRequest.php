@@ -22,7 +22,7 @@ class AttachUserClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => ['required', 'int']
+            'user_id' => ['required', 'int'],
         ];
     }
 
@@ -34,7 +34,7 @@ class AttachUserClientRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'user_id' => 'usuário'
+            'user_id' => 'usuário',
         ];
     }
 }

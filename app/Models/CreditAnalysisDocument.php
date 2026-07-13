@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Storage;
 
 class CreditAnalysisDocument extends Model
@@ -24,13 +23,13 @@ class CreditAnalysisDocument extends Model
         'category',
     ];
 
-     /**
+    /**
      * The appends that should be displayed.
      *
      * @var array<string, string>
      */
     protected $appends = [
-        's3_path'
+        's3_path',
     ];
 
     /**
@@ -44,13 +43,11 @@ class CreditAnalysisDocument extends Model
     /**
      * Get the S3 Path to the document.
      */
-    protected function getS3PathAttribute(): String
+    protected function getS3PathAttribute(): string
     {
         return Storage::disk('s3')
-                ->temporaryUrl(
-                    "{$this->client_id}/documents/credit-analysis/{$this->category}/{$this->file}"
-                    , now()->addMinutes(240)
-                );
+            ->temporaryUrl(
+                "{$this->client_id}/documents/credit-analysis/{$this->category}/{$this->file}", now()->addMinutes(240)
+            );
     }
-
 }

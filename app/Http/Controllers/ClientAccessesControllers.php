@@ -4,15 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AttachUserClientRequest;
 use App\Http\Requests\UserPasswordRequest;
+use App\Http\Requests\UserRequest;
+use App\Models\Client;
 use App\Models\User;
+use App\Services\Logger;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use App\Models\Client;
-use App\Services\Logger;
-use Illuminate\Http\Request;
-use App\Http\Requests\UserRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\JsonResponse;
 
 class ClientAccessesControllers extends Controller
 {
@@ -25,31 +25,31 @@ class ClientAccessesControllers extends Controller
             'canWrite' => $request->user()->can('write client'),
             'client' => Client::find($request->id),
             'breadcrumbs' => [
-                ['label' => '', 'link' => "profile.index", 'icon' => 'home'],
+                ['label' => '', 'link' => 'profile.index', 'icon' => 'home'],
                 ['label' => 'Clientes', 'link' => 'clients.index', 'icon' => 'business'],
-                ['label' => 'Acessos', 'link' => '', 'icon' => 'manage_accounts']
+                ['label' => 'Acessos', 'link' => '', 'icon' => 'manage_accounts'],
             ],
             'users' => User::select(
-                            'id',
-                            'name',
-                            'email',
-                            'cellphone'
-                        )
-                        ->whereHas('clients', function($q) use ($request) {
-                            $q->whereId($request->id);
-                        })
-                        ->when($request->sort, function($q) {
-                            $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
-                                ? 'desc' 
-                                : 'asc');
-                        })
-                        ->when(!$request->sort, function($q) {
-                            $q->orderBy('id', 'desc');
-                        })
-                        ->when($request->search, function($q) {
-                            $q->where('name', 'like', request('search').'%');
-                        })
-                        ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20)
+                'id',
+                'name',
+                'email',
+                'cellphone'
+            )
+                ->whereHas('clients', function ($q) use ($request) {
+                    $q->whereId($request->id);
+                })
+                ->when($request->sort, function ($q) {
+                    $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
+                        ? 'desc'
+                        : 'asc');
+                })
+                ->when(! $request->sort, function ($q) {
+                    $q->orderBy('id', 'desc');
+                })
+                ->when($request->search, function ($q) {
+                    $q->where('name', 'like', request('search').'%');
+                })
+                ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20),
         ]);
     }
 
@@ -60,20 +60,20 @@ class ClientAccessesControllers extends Controller
     {
         $data = User::create($request->all());
         $data->assignRole([
-            'show-credit-analysis', 'system-access'
+            'show-credit-analysis', 'system-access',
         ]);
         $data->clients()->syncWithoutDetaching($id);
-        
+
         Logger::info(
-            "Registro cadastrado com sucesso.",
+            'Registro cadastrado com sucesso.',
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
-        
-        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Registro cadastrado com sucesso.");
+
+        return redirect()->route('clients.accesses.index', $request->id)->with('message', 'Registro cadastrado com sucesso.');
     }
 
     /**
@@ -89,13 +89,13 @@ class ClientAccessesControllers extends Controller
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
 
         return response()->json([
-            "message" => "Registro {$id} atualizado com sucesso.",
-            "data" => $data
+            'message' => "Registro {$id} atualizado com sucesso.",
+            'data' => $data,
         ]);
     }
 
@@ -114,11 +114,11 @@ class ClientAccessesControllers extends Controller
         );
 
         return response()->json([
-            "message" => "Registro {$id} deletado sucesso."
+            'message' => "Registro {$id} deletado sucesso.",
         ]);
     }
-    
-     /**
+
+    /**
      * Attach existing user for client
      */
     public function attach(AttachUserClientRequest $request, int $id): RedirectResponse
@@ -126,20 +126,21 @@ class ClientAccessesControllers extends Controller
         $data = User::find($request->user_id);
         $data->clients()->syncWithoutDetaching($id);
         $data->assignRole([
-            'show-credit-analysis'
+            'show-credit-analysis',
         ]);
         Logger::info(
-            "Usuário anexado com sucesso.",
+            'Usuário anexado com sucesso.',
             [
                 'request' => $request->all(),
                 'data' => $data,
-                'status' => 201
+                'status' => 201,
             ]
         );
-        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Usuário anexado com sucesso.");
+
+        return redirect()->route('clients.accesses.index', $request->id)->with('message', 'Usuário anexado com sucesso.');
     }
 
-     /**
+    /**
      * Detach existing user for client
      */
     public function detach(AttachUserClientRequest $request, int $id): RedirectResponse
@@ -147,14 +148,15 @@ class ClientAccessesControllers extends Controller
         $data = User::find($request->user_id);
         $data->clients()->detach($id);
         Logger::info(
-            "Usuário desvinculado com sucesso.",
+            'Usuário desvinculado com sucesso.',
             [
                 'request' => $request->all(),
                 'data' => $data,
-                'status' => 201
+                'status' => 201,
             ]
         );
-        return redirect()->route('clients.accesses.index', $request->id)->with("message", "Usuário desvinculado com sucesso.");
+
+        return redirect()->route('clients.accesses.index', $request->id)->with('message', 'Usuário desvinculado com sucesso.');
     }
 
     /**
@@ -170,14 +172,13 @@ class ClientAccessesControllers extends Controller
             [
                 'request' => $request->all(),
                 'data' => $data->load(['roles' => fn ($q) => $q->where('name', '!=', 'system-access')]),
-                'status' => 201
+                'status' => 201,
             ]
         );
 
         return response()->json([
-            "message" =>  "Senha redefinada com sucesso para {$id}.",
-            "data" => $data
+            'message' => "Senha redefinada com sucesso para {$id}.",
+            'data' => $data,
         ]);
     }
-    
 }

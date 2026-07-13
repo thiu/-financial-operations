@@ -4,9 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -17,7 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -30,7 +28,7 @@ class User extends Authenticatable
         'cellphone',
         'password',
         'dark_mode',
-        'photo'
+        'photo',
     ];
 
     /**
@@ -51,7 +49,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'dark_mode' => 'boolean'
+        'dark_mode' => 'boolean',
     ];
 
     public function setPasswordAttribute($password)
@@ -67,31 +65,33 @@ class User extends Authenticatable
     protected $appends = [
         'first_name',
         'last_name',
-        'avatar'
+        'avatar',
     ];
 
     /**
      * Get First Name
      */
-    public function getFirstNameAttribute(): String
+    public function getFirstNameAttribute(): string
     {
         $var = explode(' ', $this->name);
+
         return reset($var);
     }
 
     /**
-     * Get Last Name 
+     * Get Last Name
      */
-    public function getLastNameAttribute(): String
+    public function getLastNameAttribute(): string
     {
         $var = explode(' ', $this->name);
+
         return end($var);
     }
 
     /**
-     * Avatar photo from S3. 
+     * Avatar photo from S3.
      */
-    public function getAvatarAttribute(): String
+    public function getAvatarAttribute(): string
     {
         return $this->photo
             ? Storage::disk('s3')->temporaryUrl("profile/{$this->id}/{$this->photo}", now()->addMinutes(1440))

@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             ClientSeeder::class,
             RolesAndPermissionsSeeder::class,
-            ClientContractSeeder::class
+            ClientContractSeeder::class,
         ]);
     }
 }

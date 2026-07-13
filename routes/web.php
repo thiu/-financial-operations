@@ -1,14 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GetController;
-use App\Http\Controllers\UsersController;
-use App\Http\Controllers\ClientsController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\PasswordController;
-use App\Http\Controllers\CreditAnalysisController;
 use App\Http\Controllers\ClientAccessesControllers;
+use App\Http\Controllers\ClientsController;
+use App\Http\Controllers\CreditAnalysisController;
+use App\Http\Controllers\GetController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UsersController;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,9 +38,9 @@ Route::middleware('auth', 'permission:system access')->group(function () {
     });
 
     Route::prefix('clients')->name('clients.')->group(function () {
-        Route::controller(ClientsController::class)->group(function() {
+        Route::controller(ClientsController::class)->group(function () {
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show client');
-            
+
             Route::middleware('permission:write client')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
                 Route::put('{id}', 'update')->name('update')->middleware(HandlePrecognitiveRequests::class);
@@ -62,7 +62,7 @@ Route::middleware('auth', 'permission:system access')->group(function () {
     });
 
     Route::prefix('users')->name('users.')->group(function () {
-        Route::controller(UsersController::class)->group(function() {
+        Route::controller(UsersController::class)->group(function () {
             Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index')->middleware('permission:show user');
             Route::middleware('permission:manage user')->group(function () {
                 Route::post('store', 'store')->name('store')->middleware(HandlePrecognitiveRequests::class);
@@ -75,8 +75,8 @@ Route::middleware('auth', 'permission:system access')->group(function () {
 
     Route::prefix('documents')->name('documents.')->group(function () {
 
-        Route::prefix('credit-analysis')->name('credit-analysis.')->group(function() {
-            Route::controller(CreditAnalysisController::class)->middleware('permission:show credit analysis')->group(function() {
+        Route::prefix('credit-analysis')->name('credit-analysis.')->group(function () {
+            Route::controller(CreditAnalysisController::class)->middleware('permission:show credit analysis')->group(function () {
                 Route::match(['get', 'post'], '', ['uses' => 'index'])->name('index');
                 Route::get('{id}', 'client')->name('client');
                 Route::post('upload', 'upload')->name('upload')->middleware(HandlePrecognitiveRequests::class);

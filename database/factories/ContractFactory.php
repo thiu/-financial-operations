@@ -3,8 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\Client;
-use App\Models\Company;
-use App\Models\Department;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -28,10 +26,10 @@ class ContractFactory extends Factory
             'expire_at' => fake()->date('d/m/Y', '2000-01-01'),
             'expire_at' => fake()->date('d/m/Y', '2000-01-01'),
             'contact' => fake()->name,
-            'telephone'=> fake()->unique()->phoneNumber,
+            'telephone' => fake()->unique()->phoneNumber,
             'email' => fake()->unique()->safeEmail,
             'observation' => fake()->sentence,
-            'file' => null
+            'file' => null,
         ];
     }
 }

@@ -26,36 +26,36 @@ class ClientsController extends Controller
                 return Country::select('name', 'id')->get();
             }),
             'breadcrumbs' => [
-                ['label' => '', 'link' => "profile.index", 'icon' => 'home'],
-                ['label' => 'Clientes', 'link' => 'clients.index', 'icon' => 'business']
+                ['label' => '', 'link' => 'profile.index', 'icon' => 'home'],
+                ['label' => 'Clientes', 'link' => 'clients.index', 'icon' => 'business'],
             ],
             'clients' => Client::select(
-                            'id',
-                            'name',
-                            'cnpj',
-                            'contact',
-                            'city_id',
-                            'email',
-                            'telephone',
-                            'cellphone'
-                        )
-                        ->with(
-                            'city:id,name,state_id',
-                            'city.state:id,abbreviation,country_id',
-                            'city.state.country:id,name'
-                        )
-                        ->when($request->sort, function($q) {
-                            $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
-                                ? 'desc' 
-                                : 'asc');
-                        })
-                        ->when(!$request->sort, function($q) {
-                            $q->orderBy('id', 'desc');
-                        })
-                        ->when($request->search, function($q) {
-                            $q->where('name', 'like', request('search').'%');
-                        })
-                        ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20)
+                'id',
+                'name',
+                'cnpj',
+                'contact',
+                'city_id',
+                'email',
+                'telephone',
+                'cellphone'
+            )
+                ->with(
+                    'city:id,name,state_id',
+                    'city.state:id,abbreviation,country_id',
+                    'city.state.country:id,name'
+                )
+                ->when($request->sort, function ($q) {
+                    $q->orderBy(request('sort'), request('descending') == 'true' || request('descending') == 1
+                        ? 'desc'
+                        : 'asc');
+                })
+                ->when(! $request->sort, function ($q) {
+                    $q->orderBy('id', 'desc');
+                })
+                ->when($request->search, function ($q) {
+                    $q->where('name', 'like', request('search').'%');
+                })
+                ->paginate($request->per_page && $request->per_page < 51 ? $request->per_page : 20),
         ]);
     }
 
@@ -65,16 +65,16 @@ class ClientsController extends Controller
     public function store(ClientRequest $request): RedirectResponse
     {
         $data = Client::create($request->all());
-        
+
         Logger::info(
-            "Registro cadastrado com sucesso.",
+            'Registro cadastrado com sucesso.',
             ['request' => $request->all(), 'data' => $data, 'status' => 201]
         );
-        
-        return redirect()->route('clients.index')->with("message", "Registro cadastrado com sucesso.");
+
+        return redirect()->route('clients.index')->with('message', 'Registro cadastrado com sucesso.');
     }
 
-     /**
+    /**
      * Update client by ID
      */
     public function update(ClientRequest $request, int $id): JsonResponse
@@ -88,12 +88,12 @@ class ClientsController extends Controller
         );
 
         return response()->json([
-            "message" => "Registro {$id} atualizado com sucesso.",
-            "data" => $data->load('city','city.state', 'city.state.country')
+            'message' => "Registro {$id} atualizado com sucesso.",
+            'data' => $data->load('city', 'city.state', 'city.state.country'),
         ]);
     }
 
-     /**
+    /**
      * Delete client by ID
      */
     public function destroy(int $id): JsonResponse
@@ -106,7 +106,7 @@ class ClientsController extends Controller
         );
 
         return response()->json([
-            "message" => "Registro {$id} deletado sucesso."
+            'message' => "Registro {$id} deletado sucesso.",
         ]);
     }
 }

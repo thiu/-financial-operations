@@ -19,7 +19,7 @@ class State extends Model
     protected $fillable = [
         'name',
         'abbreviation',
-        'country_id'
+        'country_id',
     ];
 
     /**

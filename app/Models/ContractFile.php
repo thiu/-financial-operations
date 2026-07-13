@@ -12,12 +12,12 @@ class ContractFile extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'contract_id',    
+        'contract_id',
         'description',
-        'file'
+        'file',
     ];
 
-    protected function contract(): BelongsTo 
+    protected function contract(): BelongsTo
     {
         return $this->belonsgTo(Contract::class);
     }

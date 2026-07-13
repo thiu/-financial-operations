@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Storage;
 
 class Client extends Model
 {
@@ -27,7 +26,7 @@ class Client extends Model
         'email',
         'telephone',
         'cellphone',
-        'city_id'
+        'city_id',
     ];
 
     protected static function booted(): void

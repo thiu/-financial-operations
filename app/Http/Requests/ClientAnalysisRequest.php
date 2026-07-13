@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\File;
-use Illuminate\Foundation\Http\FormRequest;
 
 class ClientAnalysisRequest extends FormRequest
 {
@@ -13,9 +13,10 @@ class ClientAnalysisRequest extends FormRequest
      */
     public function authorize(Request $request): bool
     {
-        if($request->user()->hasRole('super-admin') || in_array($request->id, $request->user()->clients->pluck('id')->toArray())) {
+        if ($request->user()->hasRole('super-admin') || in_array($request->id, $request->user()->clients->pluck('id')->toArray())) {
             return true;
         }
+
         return false;
     }
 
@@ -31,11 +32,11 @@ class ClientAnalysisRequest extends FormRequest
             'files.0' => [
                 'required',
                 File::types(['pdf', 'png', 'jpeg', 'jpg'])->min('1kb')->max('20mb'),
-            ]
+            ],
         ];
     }
 
-      /**
+    /**
      * Get the error messages for the defined validation rules.
      *
      * @return array<string, string>

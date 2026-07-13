@@ -19,7 +19,7 @@ class CityFactory extends Factory
     {
         return [
             'name' => fake()->city,
-            'state_id' => State::orderByRaw('RAND()')->first()
+            'state_id' => State::orderByRaw('RAND()')->first(),
         ];
     }
 }

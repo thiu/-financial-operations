@@ -18,7 +18,7 @@ class Contract extends Model
         'user_id',
         'client_id',
         'number',
-        'scope',  
+        'scope',
         'start_at',
         'expire_at',
         'signed_at',
@@ -27,30 +27,30 @@ class Contract extends Model
         'email',
         'observation',
         'file',
-        'type'
+        'type',
     ];
 
     protected function startAt(): Attribute
     {
         return Attribute::make(
-            get: fn (string|null $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
-            set: fn (string|null $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
+            get: fn (?string $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
+            set: fn (?string $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
         );
     }
 
     protected function expireAt(): Attribute
     {
         return Attribute::make(
-            get: fn (string|null $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
-            set: fn (string|null $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
+            get: fn (?string $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
+            set: fn (?string $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
         );
     }
 
     protected function signedAt(): Attribute
     {
         return Attribute::make(
-            get: fn (string|null $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
-            set: fn (string|null $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
+            get: fn (?string $value) => $value ? Carbon::parse($value)->format('d/m/Y') : '',
+            set: fn (?string $value) => $value ? Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d') : null
         );
     }
 
@@ -70,7 +70,7 @@ class Contract extends Model
         return $this->belongsTo(Client::class)->withTrashed();
     }
 
-     /**
+    /**
      * Get the files associated with the contract.
      */
     public function files(): HasMany
@@ -78,4 +78,3 @@ class Contract extends Model
         return $this->hasManby(ContractFile::class);
     }
 }
-

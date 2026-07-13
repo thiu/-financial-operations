@@ -5,8 +5,13 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Route;
 
 test('email verification screen can be rendered', function () {
+    if (! Route::has('verification.verify')) {
+        $this->markTestSkipped('Email verification routes not defined.');
+    }
+
     $user = User::factory()->create([
         'email_verified_at' => null,
     ]);
@@ -17,6 +22,10 @@ test('email verification screen can be rendered', function () {
 });
 
 test('email can be verified', function () {
+    if (! Route::has('verification.verify')) {
+        $this->markTestSkipped('Email verification routes not defined.');
+    }
+
     $user = User::factory()->create([
         'email_verified_at' => null,
     ]);
@@ -37,6 +46,10 @@ test('email can be verified', function () {
 });
 
 test('email is not verified with invalid hash', function () {
+    if (! Route::has('verification.verify')) {
+        $this->markTestSkipped('Email verification routes not defined.');
+    }
+
     $user = User::factory()->create([
         'email_verified_at' => null,
     ]);

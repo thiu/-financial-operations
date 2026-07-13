@@ -30,9 +30,9 @@ class UserRequest extends FormRequest
             'email' => [
                 'required',
                 'email',
-                Rule::unique('users')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null))
+                Rule::unique('users')->ignore($request->id)->where(fn (Builder $query) => $query->where('deleted_at', null)),
             ],
-            'password' => ['sometimes', Password::defaults()]
+            'password' => ['sometimes', Password::defaults()],
         ];
     }
 
@@ -46,7 +46,7 @@ class UserRequest extends FormRequest
         return [
             'name' => 'nome',
             'email' => 'e-mail',
-            'password' => 'senha'
+            'password' => 'senha',
         ];
     }
 }

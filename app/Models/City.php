@@ -12,14 +12,14 @@ class City extends Model
 {
     use HasFactory, SoftDeletes;
 
-     /**
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
         'name',
-        'state_id'
+        'state_id',
     ];
 
     /**
@@ -37,5 +37,4 @@ class City extends Model
     {
         return $this->belongsTo(State::class)->withTrashed();
     }
-
 }

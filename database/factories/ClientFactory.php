@@ -24,7 +24,7 @@ class ClientFactory extends Factory
             'email' => fake()->unique()->safeEmail,
             'telephone' => fake()->phoneNumber,
             'cellphone' => fake()->cellphoneNumber,
-            'city_id' => City::orderByRaw('RAND()')->first()
+            'city_id' => City::orderByRaw('RAND()')->first(),
         ];
     }
 }
